@@ -248,7 +248,7 @@ footer { margin-top: 56px; text-align: center; color: var(--faint); font-size: 1
       <h1 class="r-name" id="rName"></h1>
       <p class="r-latin" id="rLatin"></p>
       <p class="r-tag" id="rTag"></p>
-      <p class="r-ref"><span id="rRef"></span><span>сәйкестік <b id="rPct"></b></span></p>
+      <p class="r-ref"><span>сәйкестік</span><b id="rPct"></b></p>
     </section>
 
     <div class="sec"><h3>Қысқаша</h3><p id="rAbout"></p></div>
@@ -369,7 +369,7 @@ footer { margin-top: 56px; text-align: center; color: var(--faint); font-size: 1
 
     be: { name: "Белла", latin: "Bella", ref: "классик драматик", color: "#1F3A6B",
       tag: "Салмақты, өткір",
-      about: "Сенде классиканың үйлесімі мен драматиктің өткірлігі бар. Бойың орташа не ұзындау, иығың анық, бетің симметриялы, бірақ скулы мен иек өткір.",
+      about: "Сенде үйлесімділік пен өткірлік қатар жүреді. Бойың орташа не ұзындау, иығың анық, бетің симметриялы, бірақ скулы мен иек өткір.",
       energy: "Сенім мен бақылау. Сенде кездейсоқ ештеңе жоқ: әрбір образың ойластырылған, салмақты.",
       atmo: "Қала, кеңсе, кешкі қонақүй, ақ көйлек пен қара пальто.",
       mood: ["жүн", "жібек", "кашемир", "ақ көйлек", "қара пальто"],
@@ -670,7 +670,6 @@ footer { margin-top: 56px; text-align: center; color: var(--faint); font-size: 1
     fill("rInitial", top.name.charAt(0));
     fill("rName", top.name);
     fill("rLatin", top.latin);
-    fill("rRef", top.ref);
     fill("rPct", res[0].pct + "%");
     fill("rTag", top.tag);
     fill("rAbout", top.about);
@@ -709,7 +708,7 @@ footer { margin-top: 56px; text-align: center; color: var(--faint); font-size: 1
       s.innerHTML = "<i></i><b></b><span></span>";
       s.querySelector("i").style.background = T.color;
       s.querySelector("b").textContent = T.name;
-      s.querySelector("span").textContent = T.ref;
+      s.querySelector("span").textContent = T.tag;
       var p1 = document.createElement("p"); p1.textContent = T.about;
       var p2 = document.createElement("p"); p2.textContent = "Энергиясы: " + T.energy;
       d.appendChild(s); d.appendChild(p1); d.appendChild(p2);
