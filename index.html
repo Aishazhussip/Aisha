@@ -3,293 +3,327 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="13 сұраққа жауап беріп, өзіңізге жақын типажды табыңыз.">
-<meta property="og:title" content="Сіздің типажыңыз қандай?">
-<meta property="og:description" content="13 сұрақ, 5 минут, 10 типаж. Нәтижеде сізге қандай киім жарасатыны туралы кеңес бар.">
+<meta name="description" content="15 сұраққа жауап беріп, өз типажыңды тап: энергиясы, атмосферасы және саған не жарасатыны.">
+<meta property="og:title" content="Сенің типажың қандай?">
+<meta property="og:description" content="15 сұрақ · 5 минут · 10 типаж. Өз табиғатыңды таны.">
+<meta name="theme-color" content="#4A1515">
 <title>Типаж тесті</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Golos+Text:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bad+Script&family=IBM+Plex+Mono:wght@400;500;600&family=Inter+Tight:wght@700;800&display=swap">
 <style>
-/* Layout: one narrow column like a phone screen; the intro sits inside an arched "mirror" frame,
-   questions are large tappable cards, the result reads like a personal style card. */
+/* Style follows the guide: wine background, taped paper notes, bold grotesk titles,
+   typewriter body text and a handwritten burgundy accent. On the result screen the
+   background takes the colour of the participant's type. */
 :root {
-  --wine: #6E1B30;        /* main burgundy */
-  --wine-deep: #4E1222;
-  --wine-ink: #6E1B30;    /* burgundy used for text on the page ground */
-  --blush: #F1DEDD;       /* soft rose surface */
-  --ground: #FBF6F4;      /* page background, rose-tinted */
-  --card: #FFFDFC;
-  --ink: #2A1418;
-  --muted: #76585E;
-  --line: #E7D3D3;
-  --on-wine: #FCEFEE;
-  --display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-  --body: 'Golos Text', 'Segoe UI', Roboto, Arial, sans-serif;
-  color-scheme: light;
+  --bg: #4A1515;           /* wine background from the guide */
+  --accent: #6E1B22;       /* handwriting / accent colour; becomes the type colour on the result */
+  --paper: #F3F1EC;
+  --paper-2: #E9E5DC;
+  --ink: #221B1B;
+  --muted: #5F5555;
+  --line: #D8D2C6;
+  --tape: rgba(206, 202, 192, .82);
+  --display: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
+  --mono: 'IBM Plex Mono', 'PT Mono', 'Courier New', monospace;
+  --hand: 'Bad Script', 'Segoe Script', cursive;
+  --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .4 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --noise-soft: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --wine: #8C2A41; --wine-deep: #5E1628; --wine-ink: #E9A1B0;
-    --blush: #3A2026; --ground: #1B1013; --card: #241519;
-    --ink: #F4E8E8; --muted: #BFA3A8; --line: #43292F; --on-wine: #FCEFEE;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --wine: #8C2A41; --wine-deep: #5E1628; --wine-ink: #E9A1B0;
-  --blush: #3A2026; --ground: #1B1013; --card: #241519;
-  --ink: #F4E8E8; --muted: #BFA3A8; --line: #43292F; --on-wine: #FCEFEE;
-  color-scheme: dark;
-}
-
 * { box-sizing: border-box; }
+html { background: var(--bg); transition: background-color .6s ease; }
 body {
-  margin: 0;
-  background: var(--ground);
+  margin: 0; min-height: 100vh;
+  background: var(--noise);
+  background-size: 220px;
   color: var(--ink);
-  font-family: var(--body);
-  font-size: 17px;
-  line-height: 1.55;
+  font-family: var(--mono);
+  font-size: 15.5px; line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
-.wrap {
-  max-width: 640px;
-  margin: 0 auto;
-  padding-inline: 18px;
-  padding-block: 28px 56px;
-}
-h1, h2, h3 { font-family: var(--display); font-weight: 600; text-wrap: balance; margin: 0; line-height: 1.08; }
+.wrap { max-width: 600px; margin: 0 auto; padding: 34px 18px 64px; }
+h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 800; letter-spacing: -.02em; line-height: 1; text-wrap: balance; }
 p { margin: 0; }
-.eyebrow {
-  font-size: 12.5px; letter-spacing: .14em; text-transform: uppercase;
-  color: var(--wine-ink); font-weight: 600;
-}
 button { font: inherit; color: inherit; }
-:focus-visible { outline: 3px solid var(--wine-ink); outline-offset: 3px; }
+:focus-visible { outline: 3px solid #F3D9A8; outline-offset: 3px; }
 
-/* ---------- Intro ---------- */
-.mirror {
+/* ---------- Paper note with tape ---------- */
+.paper {
   position: relative;
-  border: 1.5px solid var(--wine-ink);
-  border-radius: 999px 999px 28px 28px;
-  padding: 72px 26px 36px;
-  text-align: center;
-  background:
-    radial-gradient(120% 70% at 50% 0%, var(--blush) 0%, transparent 70%),
-    var(--card);
+  background-color: var(--paper);
+  background-image: var(--noise-soft);
+  background-size: 260px;
+  padding: 54px 30px 34px;
+  box-shadow: 0 1px 0 rgba(0,0,0,.05), 0 18px 40px -18px rgba(0,0,0,.6), 0 3px 8px rgba(0,0,0,.18);
 }
-.mirror::before {
-  content: ""; position: absolute; inset: 8px;
-  border: 1px solid var(--line);
-  border-radius: 999px 999px 22px 22px;
-  pointer-events: none;
+.paper.tilt-l { transform: rotate(-1.1deg); }
+.paper.tilt-r { transform: rotate(.8deg); }
+.paper + .paper { margin-top: 30px; }
+.tape {
+  position: absolute; top: -16px; left: 50%; width: 132px; height: 36px;
+  transform: translateX(-50%) rotate(-2.5deg);
+  background: var(--tape);
+  background-image: var(--noise); background-size: 160px; background-blend-mode: soft-light;
+  clip-path: polygon(2% 8%, 6% 0, 12% 9%, 18% 2%, 26% 7%, 34% 0, 44% 6%, 55% 1%, 66% 7%, 76% 0, 86% 6%, 94% 1%, 100% 9%, 98% 30%, 100% 52%, 97% 74%, 100% 94%, 92% 100%, 82% 93%, 71% 100%, 60% 94%, 48% 100%, 36% 93%, 24% 100%, 13% 94%, 4% 100%, 0 88%, 3% 66%, 0 44%, 2% 24%);
 }
-.mirror h1 { font-size: clamp(42px, 11vw, 64px); margin-top: 14px; }
-.mirror h1 em { font-style: italic; color: var(--wine-ink); }
-.lead { margin-top: 16px; color: var(--muted); max-width: 30em; margin-inline: auto; }
-.names {
-  margin: 22px auto 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px;
-  font-family: var(--display); font-style: italic; font-size: 20px; color: var(--wine-ink);
-  max-width: 28em;
+.tape.r { left: auto; right: 18px; transform: rotate(6deg); width: 96px; }
+.tape.l { left: 18px; transform: rotate(-7deg); width: 96px; }
+
+.title { font-size: clamp(44px, 13vw, 72px); text-transform: uppercase; }
+.hand {
+  font-family: var(--hand); color: var(--accent); font-size: 30px; line-height: 1.1;
+  display: inline-block; position: relative; padding-bottom: 6px;
 }
+.underline { position: relative; }
+.underline svg { position: absolute; left: -6px; right: -10px; bottom: -4px; width: calc(100% + 16px); height: 10px; }
+.hand-wrap { margin-top: 6px; text-align: right; padding-right: 4%; }
+.small { font-size: 13.5px; color: var(--muted); }
+.label { font-size: 12.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+
+/* ---------- Buttons ---------- */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-  min-height: 54px; padding: 0 30px; border-radius: 999px; border: 0; cursor: pointer;
-  background: var(--wine); color: var(--on-wine); font-weight: 600; font-size: 17px;
-  transition: background .2s, transform .2s;
+  min-height: 54px; padding: 0 28px; border: 0; cursor: pointer;
+  background: var(--ink); color: var(--paper);
+  font-family: var(--mono); font-weight: 500; font-size: 16px; letter-spacing: .02em;
+  box-shadow: 4px 4px 0 var(--accent);
+  transition: transform .15s, box-shadow .15s;
 }
-.btn:hover { background: var(--wine-deep); }
-.btn:active { transform: scale(.98); }
-.btn.ghost { background: transparent; color: var(--wine-ink); border: 1.5px solid var(--wine-ink); }
-.btn.ghost:hover { background: var(--blush); }
-.start { margin-top: 28px; }
-.meta {
-  margin-top: 26px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
-}
-.meta div { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 12px; text-align: center; }
-.meta b { display: block; font-family: var(--display); font-size: 30px; line-height: 1; color: var(--wine-ink); font-weight: 600; }
-.meta span { font-size: 13.5px; color: var(--muted); }
-.how { margin-top: 30px; }
-.how h2 { font-size: 30px; }
-.how p { margin-top: 10px; }
-.note {
-  margin-top: 26px; padding: 18px 20px; border-radius: 18px;
-  background: var(--blush); color: var(--ink); font-size: 15.5px;
-}
+.btn:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--accent); }
+.btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--accent); }
+.btn.ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); box-shadow: none; }
+.btn.ghost:hover { background: var(--paper-2); }
+
+/* ---------- Intro ---------- */
+.intro-text { margin-top: 26px; display: grid; gap: 16px; }
+.facts { margin-top: 24px; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); }
+.facts div { padding: 12px 6px; text-align: center; }
+.facts div + div { border-left: 1px solid var(--line); }
+.facts b { display: block; font-family: var(--display); font-size: 32px; line-height: 1; }
+.facts span { font-size: 13px; color: var(--muted); }
+.start-row { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.last { font-size: 14px; color: var(--muted); }
+.last button { background: none; border: 0; padding: 0; cursor: pointer; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; font-weight: 500; }
+.steps { margin: 18px 0 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 14px; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 34px 1fr; gap: 8px; }
+.steps li::before { content: "0" counter(s); font-weight: 600; color: var(--accent); }
+.names { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px; }
+.names span { font-size: 13px; padding: 4px 10px; border: 1px solid var(--line); background: rgba(255,255,255,.4); }
+.names i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: 0; }
+.h2 { font-size: 26px; text-transform: uppercase; }
 
 /* ---------- Quiz ---------- */
-.qtop { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.back {
-  background: none; border: 0; cursor: pointer; color: var(--muted); font-size: 15px;
-  padding: 8px 4px; border-radius: 8px;
-}
-.back:hover { color: var(--wine-ink); }
-.count { font-family: var(--display); font-style: italic; font-size: 26px; color: var(--wine-ink); font-variant-numeric: tabular-nums; }
-.bar { margin-top: 12px; height: 4px; border-radius: 4px; background: var(--line); overflow: hidden; }
-.bar i { display: block; height: 100%; width: 0; background: var(--wine); border-radius: 4px; transition: width .35s ease; }
-.section { margin-top: 30px; }
-.question { margin-top: 8px; font-size: clamp(30px, 7.4vw, 40px); }
-.hint { margin-top: 12px; color: var(--muted); font-size: 15.5px; }
-.options { margin-top: 24px; display: grid; gap: 10px; }
+.qtop { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--paper); }
+.back { background: none; border: 0; cursor: pointer; color: rgba(243,241,236,.8); font-size: 14.5px; padding: 8px 2px; }
+.back:hover { color: var(--paper); }
+.count { font-variant-numeric: tabular-nums; font-size: 14.5px; letter-spacing: .08em; color: rgba(243,241,236,.85); }
+.bar { margin-top: 10px; height: 3px; background: rgba(243,241,236,.18); overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: var(--paper); transition: width .35s ease; }
+.qcard { margin-top: 34px; padding-bottom: 30px; }
+.qcard .label { color: var(--accent); }
+.question { margin-top: 12px; font-size: clamp(25px, 6.6vw, 34px); line-height: 1.08; }
+.hint { margin-top: 14px; color: var(--muted); font-size: 14px; }
+.options { margin-top: 22px; display: grid; gap: 10px; }
 .opt {
-  display: flex; align-items: flex-start; gap: 14px; width: 100%; text-align: left;
-  background: var(--card); border: 1.5px solid var(--line); border-radius: 18px;
-  padding: 16px 18px; cursor: pointer; font-size: 16.5px; line-height: 1.4;
-  transition: border-color .15s, background .15s;
+  display: grid; grid-template-columns: 30px 1fr; gap: 12px; align-items: start;
+  width: 100%; text-align: left; cursor: pointer;
+  background: var(--paper); border: 1.5px solid var(--paper);
+  padding: 14px 16px; font-size: 15px; line-height: 1.45;
+  box-shadow: 0 6px 16px -10px rgba(0,0,0,.6);
+  transition: transform .15s, border-color .15s, background .15s;
 }
-.opt:hover { border-color: var(--wine-ink); }
-.opt .dot {
-  flex: none; width: 26px; height: 26px; margin-top: -1px; border-radius: 50%;
-  border: 1.5px solid var(--line); display: grid; place-items: center;
-  font-family: var(--display); font-size: 16px; font-weight: 600; color: var(--muted);
+.opt:hover { transform: translateX(3px); border-color: var(--ink); }
+.opt .k {
+  width: 28px; height: 28px; display: grid; place-items: center;
+  border: 1.5px solid var(--ink); font-weight: 600; font-size: 13.5px; margin-top: -2px;
 }
-.opt[aria-pressed="true"] { border-color: var(--wine); background: var(--blush); }
-.opt[aria-pressed="true"] .dot { background: var(--wine); border-color: var(--wine); color: var(--on-wine); }
+.opt[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.opt[aria-pressed="true"] .k { background: var(--paper); color: var(--ink); border-color: var(--paper); }
 
 /* ---------- Result ---------- */
-.result-head {
-  text-align: center; padding: 56px 22px 34px; border-radius: 999px 999px 28px 28px;
-  background: var(--wine); color: var(--on-wine);
-}
-.result-head .eyebrow { color: var(--on-wine); opacity: .85; }
-.result-head h1 { font-size: clamp(56px, 16vw, 92px); font-style: italic; margin-top: 10px; }
-.result-head .tag { margin-top: 10px; font-family: var(--display); font-size: 23px; font-style: italic; opacity: .92; }
-.result-head .pct { margin-top: 16px; font-size: 14.5px; opacity: .85; }
-.block { margin-top: 30px; }
-.block h2 { font-size: 30px; }
-.block p { margin-top: 10px; }
-.suits { margin: 12px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
-.suits li { padding: 12px 16px 12px 40px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; position: relative; }
-.suits li::before {
-  content: ""; position: absolute; left: 16px; top: 19px; width: 10px; height: 10px; border-radius: 50%;
-  background: var(--wine);
-}
-.tip { margin-top: 14px; padding: 18px 20px; border-radius: 18px; background: var(--blush); }
-.tip b { color: var(--wine-ink); }
-.near { display: grid; gap: 12px; margin-top: 14px; }
-.near-row { display: grid; grid-template-columns: 7.5em 1fr 3em; align-items: center; gap: 12px; font-variant-numeric: tabular-nums; }
-.near-row .nm { font-family: var(--display); font-size: 21px; font-weight: 600; }
-.near-row .track { height: 8px; border-radius: 8px; background: var(--line); overflow: hidden; }
-.near-row .track i { display: block; height: 100%; background: var(--wine); border-radius: 8px; }
-.near-row .v { text-align: right; color: var(--muted); font-size: 14.5px; }
-.actions { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 10px; }
+.r-head { text-align: left; }
+.r-head .title { font-size: clamp(46px, 14.5vw, 84px); margin-top: 10px; overflow-wrap: anywhere; }
+.r-head .hand-wrap { margin-top: 2px; }
+.r-ref { margin-top: 18px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; font-size: 13.5px; color: var(--muted); border-top: 1.5px solid var(--ink); padding-top: 10px; }
+.r-ref b { color: var(--ink); font-weight: 600; }
+.r-tag { margin-top: 18px; font-family: var(--display); font-weight: 700; font-size: 22px; letter-spacing: -.01em; color: var(--accent); }
+.r-grid { margin-top: 22px; display: grid; grid-template-columns: 200px 1fr; gap: 22px; align-items: start; }
+.polaroid { background: #FBFAF7; padding: 10px 10px 30px; box-shadow: 0 10px 24px -12px rgba(0,0,0,.55); transform: rotate(-2deg); position: relative; }
+.polaroid svg, .polaroid img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; background: #F6F3EC; }
+.polaroid figcaption { position: absolute; left: 0; right: 0; bottom: 4px; text-align: center; font-family: var(--hand); font-size: 17px; color: var(--accent); }
+.polaroid .tape { top: -12px; width: 80px; height: 26px; }
+.sec { margin-top: 26px; }
+.sec h3 { font-size: 15px; text-transform: uppercase; letter-spacing: .1em; font-family: var(--mono); font-weight: 600; color: var(--accent); }
+.sec p { margin-top: 8px; }
+.r-grid .sec:first-child { margin-top: 0; }
+.mood { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+.mood span { font-size: 13px; padding: 3px 10px; border: 1px dashed var(--accent); color: var(--ink); }
+.list { margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.list li { position: relative; padding-left: 22px; }
+.list li::before { content: "—"; position: absolute; left: 0; color: var(--accent); font-weight: 600; }
+.box { margin-top: 14px; padding: 14px 16px; border: 1.5px solid var(--ink); background: rgba(255,255,255,.45); }
+.box b { color: var(--accent); }
+.near { margin-top: 12px; display: grid; gap: 10px; }
+.near-row { display: grid; grid-template-columns: 7.2em 1fr 3em; align-items: center; gap: 12px; font-variant-numeric: tabular-nums; font-size: 14.5px; }
+.near-row .nm { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: 15px; letter-spacing: 0; }
+.near-row .track { height: 8px; background: var(--paper-2); overflow: hidden; }
+.near-row .track i { display: block; height: 100%; }
+.near-row .v { text-align: right; color: var(--muted); }
+.actions { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 14px; }
 .actions .btn { flex: 1 1 200px; }
-.copied { margin-top: 10px; color: var(--wine-ink); font-size: 14.5px; min-height: 1.4em; }
-.share-text {
-  margin-top: 10px; width: 100%; min-height: 90px; padding: 12px 14px; border-radius: 12px;
-  border: 1px solid var(--line); background: var(--card); color: var(--ink); font: inherit; font-size: 15px;
-}
-.all { margin-top: 40px; }
-.all h2 { font-size: 30px; }
-.all details { border-bottom: 1px solid var(--line); padding-block: 14px; }
-.all summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.copied { margin-top: 10px; color: var(--accent); font-size: 14px; min-height: 1.4em; }
+.share-text { margin-top: 8px; width: 100%; min-height: 90px; padding: 10px 12px; border: 1px solid var(--line); background: #fff; font: inherit; font-size: 14px; }
+.all details { border-bottom: 1px solid var(--line); padding-block: 12px; }
+.all details:first-of-type { border-top: 1.5px solid var(--ink); margin-top: 14px; }
+.all summary { cursor: pointer; list-style: none; display: grid; grid-template-columns: 14px auto 1fr; gap: 10px; align-items: baseline; }
 .all summary::-webkit-details-marker { display: none; }
-.all summary span:first-child { font-family: var(--display); font-size: 24px; font-weight: 600; }
-.all summary span:last-child { color: var(--muted); font-size: 14.5px; text-align: right; }
-.all details p { margin-top: 8px; color: var(--muted); font-size: 15.5px; }
-footer { margin-top: 44px; text-align: center; color: var(--muted); font-size: 13.5px; }
+.all summary i { width: 12px; height: 12px; border-radius: 50%; display: inline-block; align-self: center; }
+.all summary b { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: 17px; }
+.all summary span { color: var(--muted); font-size: 13px; text-align: right; }
+.all details p { margin-top: 8px; font-size: 14.5px; }
+.all details p + p { color: var(--muted); }
+footer { margin-top: 40px; text-align: center; color: rgba(243,241,236,.7); font-size: 12.5px; }
 
-.fade { animation: fade .35s ease both; }
-@keyframes fade { from { opacity: .55; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.fade { animation: fade .4s ease both; }
+@keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) {
-  .fade { animation: none; }
-  .bar i, .btn, .opt { transition: none; }
+  .fade { animation: none; } html, .bar i, .btn, .opt { transition: none; }
 }
-@media (max-width: 420px) {
-  .meta b { font-size: 26px; }
-  .near-row { grid-template-columns: 6.6em 1fr 2.8em; }
+@media (max-width: 520px) {
+  .paper { padding: 48px 20px 28px; }
+  .r-grid { grid-template-columns: 1fr; }
+  .polaroid { width: 70%; max-width: 250px; margin: 6px auto 0; }
+  .near-row { grid-template-columns: 6.4em 1fr 2.8em; }
 }
 </style>
-
 </head>
 <body>
 <div class="wrap">
 
   <!-- INTRO -->
   <main id="intro" class="fade">
-    <section class="mirror">
-      <p class="eyebrow">Типаж тесті</p>
-      <h1>Сіздің типажыңыз <em>қандай?</em></h1>
-      <p class="lead">Он үш сұраққа жауап беріп, өзіңізге ең жақын типажды табыңыз. Нәтижеде сізге қандай киім жарасатыны туралы кеңес бар.</p>
-      <div class="names" aria-label="Типаждар">
-        <span>Афродита</span><span>Нимфа</span><span>Белла</span><span>Диана</span><span>Клеопатра</span>
-        <span>Ерке</span><span>Лолита</span><span>Коко</span><span>Фея</span><span>Томирис</span>
+    <section class="paper tilt-l">
+      <span class="tape" aria-hidden="true"></span>
+      <h1 class="title">Типаж<br>тест</h1>
+      <div class="hand-wrap"><span class="hand underline">өз табиғатыңды таны<svg viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 7 C 50 1, 120 3, 198 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></div>
+
+      <div class="intro-text">
+        <p>Бұл тест сенің <b>сыртқы табиғатыңды</b> қарайды: бойың, сүйегің, денең, бетің және адамдарға жасайтын бірінші әсерің.</p>
+        <p>Соңында өз типажыңды, оның <b>энергиясы</b> мен <b>атмосферасын</b> және саған қандай силуэт, мата, шаш жарасатынын көресің.</p>
       </div>
-      <button class="btn start" id="startBtn" type="button">Тестті бастау</button>
+
+      <div class="facts">
+        <div><b>15</b><span>сұрақ</span></div>
+        <div><b>5</b><span>минут</span></div>
+        <div><b>10</b><span>типаж</span></div>
+      </div>
+
+      <div class="start-row">
+        <button class="btn" id="startBtn" type="button">Тестті бастау →</button>
+        <p class="last" id="lastBox" hidden>Соңғы нәтижең: <button type="button" id="lastBtn"></button></p>
+      </div>
     </section>
 
-    <div class="meta">
-      <div><b>13</b><span>сұрақ</span></div>
-      <div><b>5</b><span>минут</span></div>
-      <div><b>10</b><span>типаж</span></div>
-    </div>
-
-    <section class="how">
-      <h2>Тестті қалай өтеміз</h2>
-      <p>Айнаға қараңыз немесе толық бойыңыз көрінетін, фотошопсыз, жеңіл макияжбен түскен суретіңізді алыңыз. Ұзақ ойланбай, бірінші ойыңызға келген жауапты таңдаңыз.</p>
+    <section class="paper tilt-r">
+      <span class="tape r" aria-hidden="true"></span>
+      <h2 class="h2">Тестке дайындал</h2>
+      <ol class="steps">
+        <li><span>Айнаның алдына тұр немесе толық бойың көрінетін фото ал: фильтрсіз, фотошопсыз, жеңіл макияжбен.</span></li>
+        <li><span>Сұрақтар салмақ туралы емес. Біз сүйекке, сызыққа және формаға қараймыз.</span></li>
+        <li><span>Ұзақ ойланба. Екі жауаптың арасында тұрсаң, бірінші ойыңа келгенін таңда немесе құрбыңнан сұра: ол сені сырттан жақсырақ көреді.</span></li>
+      </ol>
+      <p class="label" style="margin-top:24px">10 типаж</p>
+      <div class="names" id="names"></div>
     </section>
 
-    <p class="note">Типаж — бағыт, үкім емес. Ол сіздің сұлулығыңызды бағаламайды және не киюге болатынын шектемейді.</p>
+    <section class="paper tilt-l">
+      <span class="tape l" aria-hidden="true"></span>
+      <p><b>disclaimer !</b></p>
+      <p style="margin-top:12px">Типаж — үкім емес, бағыт. Ол сені өзгертпейді, керісінше өз табиғатыңды ашуға көмектеседі.</p>
+      <p style="margin-top:12px">Типаж — пішін мен силуэт туралы. Киімнің түсін <b>цветотипіңе</b> қарап таңдайсың, оны марафонда бірге анықтаймыз.</p>
+    </section>
   </main>
 
   <!-- QUIZ -->
   <main id="quiz" hidden>
     <div class="qtop">
-      <button class="back" id="backBtn" type="button">← Артқа</button>
-      <span class="count" id="count">1 / 13</span>
+      <button class="back" id="backBtn" type="button">← артқа</button>
+      <span class="count" id="count">01 / 15</span>
     </div>
     <div class="bar" aria-hidden="true"><i id="barFill"></i></div>
-    <div id="qBox" class="fade">
-      <p class="eyebrow section" id="qSection"></p>
+    <section class="paper qcard" id="qBox">
+      <span class="tape" aria-hidden="true"></span>
+      <p class="label" id="qSection"></p>
       <h2 class="question" id="qText"></h2>
       <p class="hint" id="qHint"></p>
-      <div class="options" id="qOptions" role="group" aria-labelledby="qText"></div>
-    </div>
+    </section>
+    <div class="options" id="qOptions" role="group" aria-labelledby="qText"></div>
   </main>
 
   <!-- RESULT -->
   <main id="result" hidden>
-    <section class="result-head fade">
-      <p class="eyebrow">Сіздің типажыңыз</p>
-      <h1 id="rName"></h1>
-      <p class="tag" id="rTag"></p>
-      <p class="pct" id="rPct"></p>
+    <section class="paper tilt-l r-head fade">
+      <span class="tape" aria-hidden="true"></span>
+      <p class="label">сенің типажың</p>
+      <h1 class="title" id="rLatin"></h1>
+      <div class="hand-wrap"><span class="hand underline" id="rHand"></span></div>
+      <p class="r-ref"><span id="rRef"></span><span>сәйкестік: <b id="rPct"></b></span></p>
+      <p class="r-tag" id="rTag"></p>
+
+      <div class="r-grid">
+        <figure class="polaroid" style="margin:0">
+          <span class="tape" aria-hidden="true"></span>
+          <div id="rPhoto"></div>
+          <figcaption id="rCap"></figcaption>
+        </figure>
+        <div>
+          <div class="sec">
+            <h3>Қысқаша</h3>
+            <p id="rAbout"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <h3>Энергиясы</h3>
+        <p id="rEnergy"></p>
+      </div>
+      <div class="sec">
+        <h3>Атмосферасы</h3>
+        <p id="rAtmo"></p>
+        <div class="mood" id="rMood"></div>
+      </div>
     </section>
 
-    <section class="block">
-      <h2>Жалпы әсер</h2>
-      <p id="rImpression"></p>
+    <section class="paper tilt-r">
+      <span class="tape r" aria-hidden="true"></span>
+      <h2 class="h2">Саған не жарасады</h2>
+      <ul class="list" id="rSuits"></ul>
+      <div class="sec">
+        <h3>Макияж бен шаш</h3>
+        <p id="rBeauty"></p>
+      </div>
+      <p class="box" id="rAvoid"></p>
+      <p class="small" style="margin-top:16px">Түс туралы: типаж силуэт пен фасонды айтады. Түсті цветотипіңнің палитрасынан таңда.</p>
     </section>
 
-    <section class="block">
-      <h2>Күшті жағыңыз</h2>
-      <p id="rStrength"></p>
-    </section>
-
-    <section class="block">
-      <h2>Сізге не жарасады</h2>
-      <ul class="suits" id="rSuits"></ul>
-      <p class="tip" id="rTip"></p>
-    </section>
-
-    <section class="block">
-      <h2>Сізге жақын типаждар</h2>
-      <p>Көп адамда екі типаждың белгілері қатар болады. Екінші типаждың кеңестерін де қарап шығыңыз.</p>
+    <section class="paper tilt-l">
+      <span class="tape l" aria-hidden="true"></span>
+      <h2 class="h2">Саған жақын типаждар</h2>
+      <p style="margin-top:12px" id="rMix"></p>
       <div class="near" id="rNear"></div>
+
+      <div class="actions">
+        <button class="btn" id="shareBtn" type="button">Нәтижемен бөлісу</button>
+        <button class="btn ghost" id="againBtn" type="button">Қайта өту</button>
+      </div>
+      <p class="copied" id="copied" aria-live="polite"></p>
+      <textarea class="share-text" id="shareText" readonly hidden aria-label="Бөлісуге арналған мәтін"></textarea>
     </section>
 
-    <div class="actions">
-      <button class="btn" id="shareBtn" type="button">Нәтижемен бөлісу</button>
-      <button class="btn ghost" id="againBtn" type="button">Тестті қайта өту</button>
-    </div>
-    <p class="copied" id="copied" aria-live="polite"></p>
-    <textarea class="share-text" id="shareText" readonly hidden aria-label="Бөлісуге арналған мәтін"></textarea>
-
-    <p class="note">Бұл нәтиже — бастапқы бағыт. Ұсынылған киімдерді киіп, айнаға қарап, өзіңіз тексеріп көріңіз. Типаж туралы толығырақ марафон сабақтарында айтамыз.</p>
-
-    <section class="all">
-      <h2>Барлық типаждар</h2>
+    <section class="paper tilt-r all">
+      <span class="tape" aria-hidden="true"></span>
+      <h2 class="h2">Барлық типаждар</h2>
       <div id="allTypes"></div>
     </section>
   </main>
@@ -301,298 +335,686 @@ footer { margin-top: 44px; text-align: center; color: var(--muted); font-size: 1
 (function () {
   "use strict";
 
-  /* ---------- Types (author's descriptions, everyday Kazakh) ---------- */
+  /* ======================================================================
+     TYPES
+     photo: put an image URL here (e.g. "img/tomiris.jpg") to show a real
+     photo on the result instead of the drawn portrait.
+     ====================================================================== */
   var TYPES = {
-    af: { name: "Афродита", tag: "Әйелдік әрі нәзік",
-      impression: "Сізде бәрі жұмсақ әрі дөңгелек: дене сызықтары да, бет әлпеті де. Адамдар сізді бірінші көргенде нәзік, әйелдік бейнені байқайды.",
-      strength: "Сіздің ең үлкен күшіңіз — әйелдік нәзіктік. Жұмсақ мата мен белді көрсететін киім оны одан әрі ашады.",
-      suits: ["Белді көрсететін, денеге жұмсақ жататын киім («приталенный»)", "Жұмсақ, жеңіл маталар: жібек, шифон, жұмсақ трикотаж", "Дөңгелек жаға, бантик, рюшалар", "Гүлді өрнек пен әдемі әшекейлер"],
-      tip: "Қатаң, тік пиджак сізді ауырлатып көрсетуі мүмкін. Белі қысылған жұмсақ пиджакты киіп көріңіз." },
-    ni: { name: "Нимфа", tag: "Табиғи әрі еркін",
-      impression: "Сізден жылулық пен табиғилық сезіледі. Сызықтарыңыз жұмсақ, бірақ сәл кеңдеу, қимылыңыз еркін.",
-      strength: "Сіздің күшіңіз — қарапайымдылық пен табиғи сұлулық. Еркін, жайлы киім сізге өте жарасады.",
-      suits: ["Еркін, бірақ белі сәл білінетін киім", "Жұмсақ, табиғи маталар: трикотаж, зығыр, замша, кашемир", "Иықта сәл кеңдік, жеңіл асимметрия", "Жұмсақ, бұлыңғыр гүлді өрнек"],
-      tip: "Тым қатаң, ретті образ сізді «байлап» тастауы мүмкін. Жұмсақ мата немесе еркін бір деталь қосыңыз." },
-    be: { name: "Белла", tag: "Ұзын әрі айқын",
-      impression: "Сізде бірінші байқалатыны — ұзын, тік сызық. Бойыңыз шын мәнінде қандай болса да, ұзын әрі сымбатты көрінесіз.",
-      strength: "Сіздің күшіңіз — есте қалатын, айқын бейне. Ұзын сызықтар мен анық пішінді киім сізді ерекше етеді.",
-      suits: ["Ұзын, тік киім: ұзын пальто, түзу шалбар", "Иығы анық, пішінін ұстайтын киім", "Қалың, пішінін сақтайтын маталар", "Ірі әшекей, басынан аяғына дейін бір түсті образ"],
-      tip: "Кішкентай рюшалар мен майда гүлдер сіздің қасыңызда көрінбей қалуы мүмкін. Бір ірі, анық деталь таңдаңыз." },
-    di: { name: "Диана", tag: "Сәнді әрі салмақты",
-      impression: "Сізде бәрі орнында: ештеңе артық емес, бәрі үйлесімді. Сонымен бірге бет пен денеде сәл айқындық бар.",
-      strength: "Сіздің күшіңіз — ұқыпты, сәнді бейне. Дәл өлшеммен тігілген қарапайым киім сізге өте жарасады.",
-      suits: ["Дәл отыратын, пішінін ұстайтын киім", "Таза, қарапайым сызықтар", "V-тәрізді вырез, анық жаға", "Бір ғана көзге түсетін әшекей не деталь"],
-      tip: "Тым көп әшекей мен декор образды «шулы» етеді. Бір сапалы, анық әшекей жеткілікті." },
-    kl: { name: "Клеопатра", tag: "Сымбатты әрі әсерлі",
-      impression: "Сізде ұзын, сымбатты сызық пен жұмсақ, әйелдік формалар қатар жүреді. Бірінші көргенде әсерлі бейне байқалады.",
-      strength: "Сіздің күшіңіз — әсерлілік пен салтанатты сұлулық. Ұзын, ағып тұратын киім сізді ерекше етеді.",
-      suits: ["Ұзын, белі білінетін киім", "Ағып тұратын маталар: жібек, жұмсақ трикотаж", "«Запах» көйлек, жұмсақ бүрмелер («драпировка»)", "Ірі әшекей мен ірі өрнек"],
-      tip: "Кішкентай, майда детальдар сізді кішірейтіп жібереді. Ірі әшекей мен ірі өрнек таңдаңыз." },
-    er: { name: "Ерке", tag: "Батыл әрі ойнақы",
-      impression: "Сіз кішкентай, бірақ өте ширақ көрінесіз. Бейнеңізде қызық қарама-қайшылық бар: қысқа мен ұзын, қарапайым мен күтпеген.",
-      strength: "Сіздің күшіңіз — кез келген образды бір күтпеген деталь арқылы жандандыра білу.",
-      suits: ["Қысқа киім: қысқа пиджак, кроп-топ, шорт", "Бір-біріне қарама-қайшы түстер", "Асимметрия, анық пішіндер", "Пішінін ұстайтын маталар, бір жарқын деталь"],
-      tip: "Басынан аяғына дейін бір түсті ұзын образ сізге ауыр көрінуі мүмкін. Оны түспен не белдікпен бөліңіз." },
-    lo: { name: "Лолита", tag: "Сүйкімді әрі ширақ",
-      impression: "Сіз кішкентай, жұмсақ әрі өте сүйкімді көрінесіз. Бейнеңізде тірілік бар, бірақ ол өткір емес, жұмсақ.",
-      strength: "Сіздің күшіңіз — нәзіктік пен ширақтықтың қосындысы.",
-      suits: ["Кішкентай, белі білінетін киім", "Кішкентай детальдар: дөңгелек жаға, белдік, түйме", "Қысқа элементтер, мысалы, қысқа пиджак", "Көңілді өрнек: бұршақ, кішкентай гүлдер"],
-      tip: "Ұзын, кең киім сізді «жұтып» қоюы мүмкін. Қысқа, кішкентай пішіндерді киіп көріңіз." },
-    ko: { name: "Коко", tag: "Жұмсақ әрі ұқыпты",
-      impression: "Сізде бәрі бірқалыпты әрі үйлесімді. Ешбір ерекшелік бүкіл назарды өзіне тартпайды, бейнеңізде сәл жұмсақтық бар.",
-      strength: "Сіздің күшіңіз — ұқыптылықтан туатын сәнділік. Жақсы отыратын қарапайым киім сізді ерекше әдемі етеді.",
-      suits: ["Жақсы отыратын, белі сәл білінетін киім", "Жұмсақ пиджак, дөңгелек вырез", "Тым үлкен де, тым кішкентай да емес детальдар", "Бір-біріне жақын, сабырлы түстер"],
-      tip: "Тым ірі не тым кішкентай детальдар образды бұзуы мүмкін. Орташа өлшемді таңдаңыз." },
-    fe: { name: "Фея", tag: "Жұмсақ, бірақ ойнақы",
-      impression: "Сізде ұқыпты, үйлесімді негіз бар, бейнеңіз жұмсақ. Бірақ бір кішкентай ойнақы ұшқын бірден байқалады.",
-      strength: "Сіздің күшіңіз — ойнақылығы бар нәзіктік.",
-      suits: ["Ұқыпты, кішкентай, белі білінетін киім", "Жұмсақ пішіндер", "Бір ерекше деталь: қызық жаға, әшекей не мата", "Кішкентай не орташа, ұқыпты өрнек"],
-      tip: "Тым ауыр не тым ұзын киім нәзіктігіңізді жасырып тастайды. Бір ойнақы детальды ұмытпаңыз." },
-    to: { name: "Томирис", tag: "Еркін әрі күшті",
-      impression: "Сізден еркіндік пен күш сезіледі. Тұлғаңызда ұзындық та, кеңдік те бар.",
-      strength: "Сіздің күшіңіз — өзіне сенімді, еркін бейне. Еркін, кең киім сізге табиғи жарасады.",
-      suits: ["Ұзын, еркін киім", "Иықта кеңдік, «оверсайз», бірнеше қабат киім", "Қалың, табиғи маталар: зығыр, жүн, тері", "Ірі, көзге түсетін әшекей"],
-      tip: "Денеге тым тығыз, белі қатты қысылған киім сізді «байлап» тастауы мүмкін. Еркін, қабат киімді байқап көріңіз." }
-  };
-  var ORDER = ["af", "ni", "be", "di", "kl", "er", "lo", "ko", "fe", "to"];
+    to: { name: "Томирис", latin: "Tomiris", ref: "яркий натурал · натурал драматик", color: "#7A3A1E", photo: "",
+      tag: "Еркін әрі күшті",
+      about: "Сен ұзын, сымбатты, иығың кең. Сүйектерің кең әрі сенімді, денең түзу. Сенде «қатып тұрған» ештеңе жоқ: бәрі еркін, табиғи, бірақ күшті.",
+      energy: "Еркіндік пен күш. Сен бөлмеге кіргенде жеңіл, бірақ сенімді энергия келеді: «өз жолымды өзім таңдаймын».",
+      atmo: "Дала желі, күн, ат үстіндегі ханшайым. Табиғат пен еркіндік.",
+      mood: ["зығыр", "жүн", "замша", "тері", "табиғи тас"],
+      suits: ["Ұзын, еркін силуэт: макси, кең шалбар, ұзын пальто", "Оверсайз және қабат-қабат киім (layering)", "Табиғи, текстуралы маталар: зығыр, жүн, замша, тері", "Ірі, табиғи әшекейлер: тас, ағаш, металл"],
+      beauty: "Макияж жеңіл әрі табиғи: бронзер, тушь, нюд ерін. Шаш еркін толқынмен, сәл шашылған.",
+      avoid: "Денеге тым жабысқан, белі қатты қысылған киім мен майда рюшалар сені «байлап» тастайды.",
+      p: { sh: "broad", face: [50, 46, 206, .55], eyes: [17, 7, 1, 0], brow: [3, 2, 4], nose: [40, 9, "r"], lips: [21, 5, 7], hair: "waves", neck: "open" } },
 
-  /* ---------- Questions ---------- */
+    ni: { name: "Нимфа", latin: "Nymph", ref: "мягкий натурал", color: "#56653F", photo: "",
+      tag: "Жылы әрі табиғи",
+      about: "Денең жұмсақ әрі жинақы. Сүйектерің сәл кеңдеу, бірақ жұмсақ формалармен жабылған. Бойың орташа не кішкентай. Сенде «дайындалмаған», табиғи сұлулық бар.",
+      energy: "Жылулық пен жайлылық. Сенің қасыңда адамдар өздерін еркін сезінеді: «бәрі жақсы болады».",
+      atmo: "Жаздағы бақ, күн шуағы, жабайы гүлдер, үйдегі жылы кеш.",
+      mood: ["кашемир", "трикотаж", "зығыр", "жібек", "замша"],
+      suits: ["Жұмсақ, еркін, бірақ белі сәл білінетін силуэт", "Жұмсақ маталар: трикотаж, кашемир, жібек, замша", "Запах көйлек, жұмсақ драпировка, V-вырез", "Жұмсақ, «бұлыңғыр» гүлді принт, табиғи әшекейлер"],
+      beauty: "Макияж нюд: сәл румяна, жылтыр ерін. Шаш жұмсақ толқынмен, сәл еркін.",
+      avoid: "Тым қатаң, тік пиджак пен өткір пішіндер сені ауыр әрі «бөтен» етеді.",
+      p: { sh: "mid", face: [50, 44, 204, .9], eyes: [16, 8, 0, 1], brow: [4, 0, 3.5], nose: [34, 9, "r"], lips: [20, 6, 8], hair: "soft", neck: "wrap" } },
+
+    lo: { name: "Лолита", latin: "Lolita", ref: "мягкий гамин · гамин романтик драматик", color: "#8E1630", photo: "",
+      tag: "Тартымды әрі батыл",
+      about: "Бойың кішкентай не орташа, денең формалы, белің анық. Бетіңде жұмсақтық пен өткірлік қатар: толық ерін, «мысық» көз және өткір иек не скулы. Бұл сирек кездесетін магнитті контраст.",
+      energy: "Магнит пен ойын. Сен бір уақытта нәзік те, дерзкий де бола аласың. Сол үшін сенен көз алу қиын.",
+      atmo: "Түнгі қала, неон, қызыл ерін, 90-жылдардың киносы.",
+      mood: ["атлас", "тері", "кружево", "деним", "шолк"],
+      suits: ["Қысқа әрі денеге жақын силуэт, белді көрсет", "Кроп-топ, қысқа пиджак, мини юбка", "Контраст: жұмсақ мата + өткір деталь (атлас пен тері)", "Кішкентай не орташа, «дерзкий» әшекейлер"],
+      beauty: "Макияж: «мысық» стрелка немесе ерінге акцент. Шаш көлемді толқынмен, «шторка» чёлка.",
+      avoid: "Ұзын, кең, формасыз киім сенің кішкентай, формалы денеңді «жұтып» қояды.",
+      p: { sh: "small", face: [44, 34, 200, .45], eyes: [17, 8, 5, 1], brow: [3, 5, 3], nose: [30, 7, "s"], lips: [19, 6, 9], hair: "curtain", neck: "square" } },
+
+    er: { name: "Ерке", latin: "Erke", ref: "яркий гамин · гамин драматик", color: "#A8174F", photo: "",
+      tag: "Ойнақы әрі батыл",
+      about: "Бойың кішкентай не орташа, бірақ денең түзу, аяғың ұзын көрінеді. Бетіңде қарама-қайшылық бар: үлкен көз, өткір иек, анық скулы. Сенде «бала» мен «жұлдыз» қатар өмір сүреді.",
+      energy: "Ұшқын мен қозғалыс. Сенің энергияң жылдам, батыл, күтпеген. Сен бір орында тұрмайсың.",
+      atmo: "Париж көшесі, велосипед, қара-ақ фото, ашық қызыл ерін.",
+      mood: ["деним", "тері", "плотный мақта", "клетка", "контраст"],
+      suits: ["Қысқа, анық пішіндер: кроп пиджак, мини, капри", "Контраст түстер мен «блок» түстер", "Асимметрия, геометрия, қызық детальдар", "Пішінін ұстайтын маталар: деним, тері, плотный мақта"],
+      beauty: "Макияж графикалық: стрелка немесе жарқын ерін. Шаш: пикси, қысқа каре, чёлка.",
+      avoid: "Басынан аяғына бір түсті ұзын, жұмсақ образ сені «сөндіріп» тастайды. Образды түспен не белдікпен бөл.",
+      p: { sh: "small", face: [45, 33, 200, .3], eyes: [18, 9, 3, 1], brow: [2, 4, 3.5], nose: [30, 7, "s"], lips: [17, 4, 7], hair: "pixie", neck: "collar" } },
+
+    ko: { name: "Коко", latin: "Coco", ref: "мягкий классик · классик романтик", color: "#5A4034", photo: "",
+      tag: "Аристократтық әрі нәзік",
+      about: "Сенде бәрі үйлесімді: бетің симметриялы, сүйектерің орташа, денең пропорционал әрі сәл жұмсақ. Ештеңе «айқайламайды», бірақ жалпы бейне өте әдемі әрі ұқыпты.",
+      energy: "Тыныштық пен талғам. Сен дауыс көтермей-ақ назар аудартасың: «леди» энергиясы.",
+      atmo: "Ескі Париж кафесі, інжу, ақ көйлек, таңғы кофе.",
+      mood: ["жібек", "кашемир", "твид", "інжу", "тон-в-тон"],
+      suits: ["Жақсы отыратын, белі сәл білінетін классика", "Жұмсақ пиджак, қалам юбка, футляр көйлек", "Орташа детальдар: інжу, кішкентай бант, жұмсақ жаға", "Бір-біріне жақын, сабырлы түстер (тон-в-тон)"],
+      beauty: "Макияж ұқыпты әрі жұмсақ, «ухоженный» көрініс. Шаш жұмсақ укладкамен.",
+      avoid: "Кез келген «тым»: тым оверсайз, тым өткір, тым көп декор үйлесімді бұзады.",
+      p: { sh: "mid", face: [46, 38, 202, .75], eyes: [16, 7, 1, 1], brow: [4, 1, 3], nose: [34, 7, "r"], lips: [18, 5, 7], hair: "polished", neck: "round" } },
+
+    fe: { name: "Фея", latin: "Feya", ref: "романтик гамин", color: "#6A5A9C", photo: "",
+      tag: "Нәзік әрі ойнақы",
+      about: "Сен кішкентай әрі нәзіксің: сүйектерің жіңішке, бетің кішкентай, ұқыпты. Бірақ сенде бір ойнақы ұшқын бар, ол сені «кукладан» ерекшелейді.",
+      energy: "Жеңілдік пен ертегі. Сенің энергияң ауа сияқты жеңіл, күлкілі, сиқырлы.",
+      atmo: "Көктемгі орман, гүл шоқтары, пастель түстер, балет.",
+      mood: ["шифон", "кружево", "жұмсақ трикотаж", "бант", "майда гүл"],
+      suits: ["Кішкентай, ұқыпты, белі білінетін силуэт", "Жеңіл маталар: шифон, кружево, жұмсақ трикотаж", "Бір ойнақы деталь: питер-пэн жаға, бант, қызық түйме", "Кішкентай, нәзік әшекейлер мен майда принт"],
+      beauty: "Макияж: жарқын көз, румяна, жылтыр ерін. Шаш: қысқа толқын, чёлка, ойнақы түйін.",
+      avoid: "Ауыр, ұзын, ірі детальды киім сенің нәзіктігіңді жасырып тастайды.",
+      p: { sh: "small", face: [43, 34, 198, .85], eyes: [18, 10, 0, 2], brow: [4, 1, 2.5], nose: [28, 6, "r"], lips: [16, 5, 7], hair: "fringe", neck: "peter" } },
+
+    kl: { name: "Клеопатра", latin: "Cleopatra", ref: "мягкий драматик", color: "#0F5547", photo: "",
+      tag: "Салтанатты әрі әйелдік",
+      about: "Сен ұзын, сымбатты, бірақ денең жұмсақ әрі формалы: белің жіңішке, кеуде мен жамбас толық. Бетіңде ірі, жарқын белгілер: үлкен көз, толық ерін, анық скулы.",
+      energy: "Билік пен құмарлық. Сен келгенде бөлме тынады. Сенде патшайымның салтанаты бар.",
+      atmo: "Шығыс сарайы, алтын, түнгі Каир, қымбат парфюм.",
+      mood: ["барқыт", "атлас", "ауыр жібек", "алтын", "драпировка"],
+      suits: ["Ұзын, белді көрсететін силуэт: макси, запах көйлек", "Ағып тұратын маталар: жібек, атлас, барқыт, джерси", "Драпировка, терең V-вырез", "Ірі, жарқыраған әшекейлер, ірі принт"],
+      beauty: "Макияж: смоки немесе ерінге қою акцент. Шаш ұзын, көлемді «голливуд» толқыны.",
+      avoid: "Майда детальдар мен формасыз оверсайз сені «кішірейтіп», формаңды жасырады.",
+      p: { sh: "round", face: [48, 38, 206, .55], eyes: [19, 9, 4, 2], brow: [3, 4, 4], nose: [38, 8, "s"], lips: [22, 7, 10], hair: "glam", neck: "v" } },
+
+    di: { name: "Диана", latin: "Diana", ref: "чистый драматик", color: "#1E1C1F", photo: "",
+      tag: "Өткір әрі салтанатты",
+      about: "Сен ұзын, тік, өткірсің. Сүйектерің жіңішке әрі ұзын, иығың анық, денең түзу. Бетіңде өткір сызықтар бар: скулы, иек, мұрын. Сені бірден байқайды.",
+      energy: "Суық от. Сенде «модель» энергиясы бар: алыс, сенімді, ешкімге ұқсамайтын.",
+      atmo: "Түнгі подиум, қара-ақ фото, қала шамдары, минимализм.",
+      mood: ["плотный жүн", "тері", "атлас", "монохром", "геометрия"],
+      suits: ["Ұзын, тік, «вертикаль» силуэт", "Басынан аяғына бір түс (монохром)", "Анық иық, өткір пішін, геометрия", "Ірі, графикалық әшекейлер, тегіс маталар"],
+      beauty: "Макияж графикалық: өткір стрелка немесе қою ерін. Шаш тегіс, «гладкий».",
+      avoid: "Рюша, бантик, майда гүлдер саған «костюм» сияқты көрінеді, сені балалатып жібереді.",
+      p: { sh: "narrow", face: [44, 34, 210, .2], eyes: [16, 6, 6, 0], brow: [1, 6, 3], nose: [42, 7, "s"], lips: [17, 4, 6], hair: "sleek", neck: "turtle" } },
+
+    be: { name: "Белла", latin: "Bella", ref: "классик драматик", color: "#1F3A6B", photo: "",
+      tag: "Сәнді әрі сенімді",
+      about: "Сенде классиканың үйлесімі мен драматиктің өткірлігі бар. Бойың орташа не ұзындау, иығың анық, бетің симметриялы, бірақ скулы мен иек өткір.",
+      energy: "Сенім мен бақылау. Сенде кездейсоқ ештеңе жоқ: әрбір образың ойластырылған, салмақты.",
+      atmo: "Қала, кеңсе, кешкі қонақүй, ақ көйлек пен қара пальто.",
+      mood: ["жүн", "жібек", "кашемир", "ақ көйлек", "қара пальто"],
+      suits: ["Дәл отыратын, анық пішінді киім", "Тік пиджак, түзу шалбар, футляр көйлек", "Таза сызықтар, V-вырез, бір анық акцент", "Сапалы, геометриялық әшекейлер"],
+      beauty: "Макияж ұқыпты, бірақ бір акцентпен: ерін не стрелка. Шаш тегіс каре не гладкий хвост.",
+      avoid: "Тым көп декор, рюша және тым еркін, шашыраңқы образ сенің айқындығыңды бұзады.",
+      p: { sh: "mid", face: [46, 36, 206, .4], eyes: [16, 7, 3, 0], brow: [2, 4, 3.5], nose: [38, 7, "s"], lips: [18, 5, 7], hair: "bob", neck: "v" } },
+
+    af: { name: "Афродита", latin: "Aphrodite", ref: "чистый романтик · театральный романтик", color: "#A23E62", photo: "",
+      tag: "Нәзік әрі әйелдік",
+      about: "Сенде бәрі жұмсақ әрі дөңгелек: иығың жұмсақ, белің анық, формаларың толық. Бетің жұмсақ, көзің үлкен, ернің толық. Сен әйелдіктің өзісің.",
+      energy: "Махаббат пен нәзіктік. Сенің энергияң жылы әрі сиқырлы: адамдар сенің қасыңда болғысы келеді.",
+      atmo: "Раушан гүлдер, шам жарығы, кешкі бал, француз романтикасы.",
+      mood: ["жібек", "шифон", "кружево", "барқыт", "раушан"],
+      suits: ["Белді көрсететін, денеге жұмсақ жататын силуэт", "Жеңіл, ағып тұратын маталар: жібек, шифон, кружево", "Дөңгелек детальдар: рюша, бант, драпировка", "Нәзік, жарқыраған әшекейлер мен гүлді принт"],
+      beauty: "Макияж жұмсақ: румяна, «ылғалды» ерін. Шаш үлкен, жұмсақ бұйра.",
+      avoid: "Тік, қатаң пиджак, оверсайз және өткір геометрия сені ауыр әрі «бөтен» етеді.",
+      p: { sh: "round", face: [47, 40, 200, 1], eyes: [19, 10, 0, 2], brow: [5, 0, 3], nose: [30, 8, "r"], lips: [19, 7, 10], hair: "curls", neck: "sweet" } }
+  };
+  var ORDER = ["to", "ni", "lo", "er", "ko", "fe", "kl", "di", "be", "af"];
+
+  /* ======================================================================
+     PROFILES: how many points each type gets for each answer.
+     Each question measures one trait (dim); each answer is a value of it.
+     ====================================================================== */
+  var VIBE = {
+    to: { natural: 3, dramatic: 1 }, ni: { natural: 3, romantic: 1, sultry: 1 },
+    lo: { sultry: 3, gamine: 2, romantic: 1 }, er: { gamine: 3, dramatic: 1 },
+    ko: { classic: 3, romantic: 1 }, fe: { gamine: 2, romantic: 2 },
+    kl: { sultry: 2, dramatic: 2, romantic: 1 }, di: { dramatic: 3 },
+    be: { dramatic: 2, classic: 2 }, af: { romantic: 3, sultry: 1 }
+  };
+  var PROFILE = {
+    cm: {
+      to: { l: 3, m: 2 }, ni: { m: 2, s: 2, xs: 1 }, lo: { xs: 3, s: 2 }, er: { s: 2, xs: 2, m: 1 },
+      ko: { m: 3, s: 2 }, fe: { xs: 3, s: 2 }, kl: { l: 3, m: 2 }, di: { l: 3, m: 1 },
+      be: { m: 3, l: 2, s: 1 }, af: { xs: 3, s: 2 } },
+    vert: {
+      to: { long: 3, mid: 1 }, ni: { mid: 3, petite: 2 }, lo: { petite: 3, mid: 1 }, er: { legs: 3, petite: 2, mid: 1 },
+      ko: { mid: 3, petite: 1 }, fe: { petite: 3 }, kl: { long: 3, mid: 1 }, di: { long: 3 },
+      be: { mid: 3, long: 2 }, af: { petite: 3, mid: 2 } },
+    shoulder: {
+      to: { broad: 3 }, ni: { broad: 2, round: 2 }, lo: { small: 2, round: 2 }, er: { small: 2, broad: 2, sharp: 1 },
+      ko: { even: 3, round: 1 }, fe: { small: 3, round: 1 }, kl: { round: 2, broad: 1, sharp: 1 }, di: { sharp: 3 },
+      be: { sharp: 2, even: 2 }, af: { round: 3 } },
+    hand: {
+      to: { large: 3 }, ni: { large: 2, mid: 1 }, lo: { small: 3 }, er: { small: 2, long: 1 },
+      ko: { mid: 3 }, fe: { small: 3 }, kl: { large: 2, long: 1 }, di: { long: 3 },
+      be: { long: 2, mid: 2 }, af: { small: 3 } },
+    wrist: {
+      to: { wide: 3 }, ni: { wide: 2, mid: 1 }, lo: { soft: 2, thin: 1 }, er: { thin: 2, soft: 1 },
+      ko: { mid: 3 }, fe: { soft: 3 }, kl: { wide: 2, soft: 1 }, di: { thin: 3 },
+      be: { thin: 2, mid: 2 }, af: { soft: 3 } },
+    body: {
+      to: { straight: 3, soft: 1 }, ni: { soft: 3, hour: 1 }, lo: { small: 3, hour: 1 }, er: { straight: 3 },
+      ko: { even: 3, small: 1 }, fe: { small: 2, even: 1 }, kl: { hour: 3 }, di: { straight: 3 },
+      be: { straight: 2, even: 2 }, af: { hour: 3, small: 2 } },
+    weight: {
+      to: { even: 2, middle: 1 }, ni: { even: 3 }, lo: { curvy: 3 }, er: { middle: 2, little: 1 },
+      ko: { little: 2, even: 1 }, fe: { little: 2, curvy: 1 }, kl: { curvy: 3 }, di: { middle: 3 },
+      be: { middle: 2, little: 1 }, af: { curvy: 3 } },
+    faceBone: {
+      to: { broad: 3 }, ni: { broad: 2, round: 1 }, lo: { mixed: 3, round: 1 }, er: { mixed: 2, sharp: 2 },
+      ko: { even: 3, round: 1 }, fe: { round: 2, mixed: 2 }, kl: { sharp: 2, round: 1 }, di: { sharp: 3 },
+      be: { sharp: 2, even: 2 }, af: { round: 3 } },
+    features: {
+      to: { mid: 2, narrow: 1 }, ni: { mid: 2, large: 1 }, lo: { contrast: 2, large: 2 }, er: { contrast: 3 },
+      ko: { mid: 3 }, fe: { small: 3, large: 1 }, kl: { large: 3 }, di: { narrow: 3 },
+      be: { narrow: 2, mid: 2 }, af: { large: 3, small: 1 } },
+    essence: {
+      to: { free: 3, sharp: 1 }, ni: { free: 2, soft: 2 }, lo: { spark: 2, soft: 2 }, er: { spark: 3, sharp: 1 },
+      ko: { balance: 3, soft: 1 }, fe: { spark: 2, soft: 2 }, kl: { soft: 2, sharp: 2 }, di: { sharp: 3 },
+      be: { sharp: 2, balance: 2 }, af: { soft: 3 } },
+    vibe: VIBE,
+    fail: {
+      to: { frills: 2, structured: 2 }, ni: { structured: 3 }, lo: { long: 2, oversize: 2 }, er: { long: 3, frills: 1 },
+      ko: { extreme: 3, oversize: 1 }, fe: { long: 2, oversize: 2 }, kl: { oversize: 2, structured: 1 }, di: { frills: 3 },
+      be: { frills: 2, extreme: 1 }, af: { structured: 2, oversize: 2 } },
+    hair: {
+      to: { messy: 3 }, ni: { messy: 2, curls: 1 }, lo: { curls: 1, short: 2 }, er: { short: 3 },
+      ko: { polished: 3 }, fe: { short: 2, polished: 1, curls: 1 }, kl: { curls: 3, sleek: 1 }, di: { sleek: 3 },
+      be: { sleek: 2, polished: 2 }, af: { curls: 3 } }
+  };
+
+  /* ======================================================================
+     QUESTIONS — s: section, q: question, h: hint, d: trait, o: [text, value]
+     ====================================================================== */
   var Q = [
-    { s: "Бой", q: "Сізді алғаш көрген адамдар бойыңыз туралы не дейді?",
-      h: "Нақты сантиметр емес, көзге қалай көрінетіні маңызды.",
-      o: [["«Ұзын», «сымбатты» дейді, шын бойымнан да ұзын көрінемін", {be:3,kl:3,to:3,di:1}],
-          ["Ешкім ерекше айтпайды, орташа көрінемін", {di:2,ko:3,ni:2,fe:1}],
-          ["«Кішкентай», «нәзік» дейді", {lo:3,af:2,fe:3,er:1}],
-          ["Бойым кішкентай, бірақ аяғым ұзын көрінеді дейді", {er:3,fe:1,lo:1}]] },
-    { s: "Бой", q: "Аяғыңыз денеңізге қарағанда қандай?",
-      h: "Айнаға толық бойыңызбен қараңыз.",
-      o: [["Ұзын", {be:2,kl:2,to:2,er:2,di:1}],
-          ["Орташа, денеммен шамалас", {di:1,ko:2,ni:2,fe:1}],
-          ["Қысқалау", {af:2,lo:2,fe:1}]] },
-    { s: "Иық пен сүйек", q: "Айнаға тік тұрып, иығыңызға қараңыз. Қайсысы жақын?",
-      h: "Иығыңызды көтермей, қалыпты тұрыңыз.",
-      o: [["Тар әрі өткір, сүйегі білініп тұрады", {be:3,di:1,er:1}],
-          ["Кең не тік, спортшыныкі сияқты", {to:3,ni:2,er:2}],
-          ["Түзу, орташа, ерекше көзге түспейді", {di:3,ko:2,fe:1}],
-          ["Жұмсақ, сәл түсіңкі, дөңгелек", {af:3,ko:2,lo:2,kl:1,fe:2}]] },
-    { s: "Иық пен сүйек", q: "Қол мен табаныңыз бойыңызға қарағанда қандай?",
-      h: "Қолғап пен аяқ киім өлшеміңізді еске түсіріңіз.",
-      o: [["Ұзын әрі жіңішке", {be:3,di:1,er:1}],
-          ["Үлкен, кеңдеу", {to:3,kl:3,ni:1}],
-          ["Орташа, бойыма сай", {di:2,ko:2,ni:1,fe:1}],
-          ["Кішкентай, нәзік", {af:3,lo:3,fe:2,er:1}]] },
-    { s: "Иық пен сүйек", q: "Білегіңізді бас бармақ пен сұқ саусақпен орап көріңіз. Не байқадыңыз?",
-      h: "Қазір жасап көріңіз, бір секунд қана керек.",
-      o: [["Саусақтарым оңай жабылады, білегім жіңішке, сүйегі білінеді", {be:2,er:2,lo:1,di:1}],
-          ["Саусақтарым әрең жетеді не жетпейді, білегім кең", {to:3,ni:2,kl:2}],
-          ["Саусақтарым жабылады, білегім жұмсақ, кішкентай", {af:3,lo:2,fe:2,ko:1}],
-          ["Саусақтарым дәл түйіседі, білегім орташа", {di:2,ko:2,fe:1}]] },
-    { s: "Дене", q: "Айнаға алыстан қарасаңыз, денеңізде бірінші не байқалады?",
-      h: "Немесе толық бойыңыз көрінетін, фотошопсыз суретіңізге қараңыз.",
-      o: [["Ұзын, тік сызық", {be:3,kl:1,di:1}],
-          ["Кең иық пен еркін, спорттық тұлға", {to:3,ni:2,er:1}],
-          ["Жұмсақ, дөңгелек формалар", {af:3,kl:2,ni:1}],
-          ["Кішкентай, жинақы тұлға", {lo:2,er:2,fe:2}],
-          ["Бәрі бірқалыпты, ештеңе ерекше көзге түспейді", {ko:3,di:2,fe:1}]] },
-    { s: "Дене", q: "Денеге жабысып тұратын киімде денеңіздің сызығы қандай?",
-      h: "Мысалы, спорттық киімде. Бұл салмақ туралы емес, дене сызығы туралы сұрақ.",
-      o: [["Түзу: кеуде, бел, жамбас бір сызықта сияқты", {be:2,to:2,er:2,di:2}],
-          ["Белім жіңішке, кеуде мен жамбас дөңгелек әрі толық", {af:3,kl:3}],
-          ["Жұмсақ, сәл кеңдеу, белім аз білінеді", {ni:3,ko:1}],
-          ["Кішкентай, жұмсақ дене, белім анық білінеді", {lo:3,fe:2,ko:1}],
-          ["Бәрі бірқалыпты, сәл жұмсақ, ештеңе ерекше көзге түспейді", {ko:3,di:2,fe:1}]] },
-    { s: "Бет", q: "Бетіңіздің сүйектері қандай?",
-      h: "Бет сүйегіне («скулы»), иекке, мұрынға қараңыз.",
-      o: [["Анық, өткір: бет сүйегі, иек, мұрын анық көрінеді", {be:3,di:1,kl:1}],
-          ["Кең, ашық, сәл ірі", {to:3,ni:1,kl:1}],
-          ["Бәрі бірқалыпты, орташа", {di:2,ko:3}],
-          ["Жұмсақ, дөңгелек, ұрттары толық", {af:3,lo:2,ni:2,ko:1}],
-          ["Кішкентай әрі сүйкімді, бірақ бір өткір жері бар, мысалы, иек не мұрын", {lo:1,fe:3,er:2}]] },
-    { s: "Бет", q: "Бетіңізде алдымен не көзге түседі?",
-      h: "Құрбыңыздан сұрасаңыз, тіпті жақсы.",
-      o: [["Үлкен, жарқын көз", {af:2,lo:2,er:2,kl:1,fe:1}],
-          ["Толық ерін", {af:2,kl:2,ni:1}],
-          ["Анық бет сүйегі мен иек", {be:2,di:2}],
-          ["Бәрі үйлесімді, ештеңе ерекше бөлінбейді", {ko:3,di:1}],
-          ["Ашық, кең бет", {to:2,ni:2}],
-          ["Бір-біріне қарама-қайшы ерекшеліктер, мысалы, үлкен көз бен өткір иек", {er:3,fe:1}]] },
-    { s: "Бейне", q: "Адамдар сізді бірінші рет көргенде қандай сөзбен сипаттайды?",
-      h: "Мінезіңізді емес, сырт келбетіңізді.",
-      o: [["«Салтанатты», «ерекше», «көзге түседі»", {be:2,kl:2}],
-          ["«Еркін», «спорттық», «табиғи»", {to:2,ni:2}],
-          ["«Нәзік», «әйелдік»", {af:2,fe:1,kl:1}],
-          ["«Сәнді», «жинақы», «ұқыпты»", {di:2,ko:2}],
-          ["«Сүйкімді», «ширақ», «ойнақы»", {lo:2,er:2,fe:1}]] },
-    { s: "Бейне", q: "Режиссер сізді тек сырт келбетіңізге қарап кастингке шақырды. Қай рөлді ұсынуы мүмкін?",
-      h: "Мінезіңіз емес, бірінші көргендегі әсер маңызды.",
-      o: [["Салтанатты патшайым немесе жұмбақ ханшайым", {be:1,kl:1}],
-          ["Еркін саяхатшы, дала батыр қызы", {to:1,ni:1}],
-          ["Ойнақы, сүйкімді басты кейіпкер", {lo:1,er:1}],
-          ["Нәзік, романтикалық ару", {af:1,fe:1}],
-          ["Сәнді іскер әйел, мінсіз ханым", {di:1,ko:1}]] },
-    { s: "Бейне", q: "Қай шаш үлгісі сізге жиі жарасады?",
-      h: "",
-      o: [["Тегіс, түзу каре немесе жинақы түйін", {be:2,di:1}],
-          ["Еркін, сәл бұйра толқынды шаш", {to:2,ni:2}],
-          ["Үлкен, жұмсақ бұйра", {af:2,kl:2}],
-          ["Қысқа, ойнақы шаш", {er:2,lo:2,fe:1}],
-          ["Ұқыпты, жұмсақ толқынды орташа шаш", {ko:2,di:1,fe:1}]] },
-    { s: "Бейне", q: "Сізге ең көп комплимент әкелген киім қандай болды?",
-      h: "Соңғы сұрақ. Ең әдемі көрінген күніңізді еске түсіріңіз.",
-      o: [["Ұзын, қатаң, анық пішінді киім", {be:2,di:1}],
-          ["Белді көрсететін, жеңіл, әйелдік көйлек", {af:2,kl:2}],
-          ["Еркін, жайлы, табиғи матадан киім", {to:2,ni:2}],
-          ["Қысқа, ойнақы, түрлі түсті образ", {er:2,lo:1}],
-          ["Ұқыпты, классикалық, жұмсақ образ", {ko:2,fe:1,di:1}],
-          ["Нәзік, бірақ бір қызық деталі бар киім", {fe:2,lo:1}]] }
+    { s: "Бой", d: "cm", q: "Бойың нақты қанша?", h: "Аяқ киімсіз.",
+      o: [["158 см-ден төмен", "xs"], ["158–163 см", "s"], ["164–168 см", "m"], ["168 см-ден жоғары", "l"]] },
+    { s: "Бой", d: "vert", q: "Адамдар сенің бойың туралы не дейді?", h: "Сантиметр емес, көзге қалай көрінетінің маңызды.",
+      o: [["«Ұзын», «сымбатты» дейді. Шын бойымнан да ұзын көрінемін", "long"],
+          ["Ешкім ерекше ештеңе айтпайды, орташа көрінемін", "mid"],
+          ["«Кішкентай», «нәзік», «кукла сияқты» дейді", "petite"],
+          ["Кішкентаймын, бірақ аяғым ұзын, «ширақ» көрінемін дейді", "legs"]] },
+    { s: "Сүйек", d: "shoulder", q: "Айнаға тік тұрып, иығыңа қара. Қайсысы саған жақын?", h: "Иығыңды көтерме, еркін тұр.",
+      o: [["Тар әрі өткір, сүйектері білініп тұрады", "sharp"],
+          ["Кең, түзу, спортшының иығы сияқты", "broad"],
+          ["Түзу, орташа, симметриялы. Ештеңе ерекше көзге түспейді", "even"],
+          ["Жұмсақ, дөңгелек, сәл түсіңкі", "round"],
+          ["Кішкентай әрі тар, нәзік", "small"]] },
+    { s: "Сүйек", d: "hand", q: "Қолың мен табаның бойыңа қарағанда қандай?", h: "Қолғап пен аяқ киім размерін еске түсір.",
+      o: [["Ұзын әрі жіңішке, саусақтарым ұзын", "long"],
+          ["Үлкен, кеңдеу, «сенімді» қол", "large"],
+          ["Орташа, бойыма сай", "mid"],
+          ["Кішкентай, нәзік", "small"]] },
+    { s: "Сүйек", d: "wrist", q: "Білегіңді бас бармақ пен ортаңғы саусақпен орап көр. Не болды?", h: "Қазір жасап көр, бір секунд қана.",
+      o: [["Саусақтарым оңай жабылады. Білегім жіңішке, сүйегі шығып тұр", "thin"],
+          ["Саусақтарым әрең жетеді не жетпейді. Білегім кең", "wide"],
+          ["Саусақтарым жабылады. Білегім кішкентай әрі жұмсақ, сүйегі білінбейді", "soft"],
+          ["Саусақтарым дәл тиіседі. Білегім орташа", "mid"]] },
+    { s: "Дене", d: "body", q: "Денеге жабысып тұратын киімде (мысалы, спорт костюмде) фигураң қандай?", h: "Бұл салмақ туралы емес, дененің сызығы туралы.",
+      o: [["Түзу: кеуде, бел, жамбас бір сызықта сияқты, белім аз білінеді", "straight"],
+          ["«Құм сағат»: белім жіңішке, кеуде мен жамбас толық", "hour"],
+          ["Жұмсақ, сәл кеңдеу, «тығыз» дене, белім сәл білінеді", "soft"],
+          ["Кішкентай, бірақ формалы: белім анық білінеді", "small"],
+          ["Пропорционал: бәрі бірқалыпты, сәл жұмсақ", "even"]] },
+    { s: "Дене", d: "weight", q: "Салмақ қосқанда, ол бірінші қайда жиналады?", h: "Тіпті 2–3 кило болса да.",
+      o: [["Кеуде мен жамбасқа, белім жіңішке болып қалады", "curvy"],
+          ["Бүкіл денеге біркелкі, сәл «кеңейемін»", "even"],
+          ["Іш пен бел тұсына, ал аяқ-қолым жіңішке қалады", "middle"],
+          ["Көп өзгермеймін, салмақ біркелкі әрі байқалмайды", "little"]] },
+    { s: "Бет", d: "faceBone", q: "Бетіңнің сүйектері (скулы, иек, жақ) қандай?", h: "Жарық бір жақтан түскен фотода жақсы көрінеді.",
+      o: [["Өткір, анық: скулы, иек, мұрын бірден көзге түседі", "sharp"],
+          ["Кең, ашық: жағым кең, иегім сәл төртбұрыш", "broad"],
+          ["Симметриялы, «дұрыс» бет. Бәрі бірқалыпты, аристократтық", "even"],
+          ["Жұмсақ, дөңгелек: ұрттарым толық, сүйектер білінбейді", "round"],
+          ["Бетім кішкентай әрі жұмсақ, бірақ бір өткір жері бар (иек, мұрын не скулы)", "mixed"]] },
+    { s: "Бет", d: "features", q: "Көзің мен ернің бетіңе қарағанда қандай?", h: "Өлшеміне қара: бетте «көп» пе, «аз» ба?",
+      o: [["Үлкен көз, толық ерін. Бетте олар «көп»", "large"],
+          ["Кішкентай, нәзік, ұқыпты", "small"],
+          ["Орташа, бір-біріне сай", "mid"],
+          ["Көзім жіңішке не «миндаль», ернім жұқалау. Бетім өткір көрінеді", "narrow"],
+          ["Аралас: мысалы, үлкен көз + кішкентай өткір иек, не «мысық» көз + толық ерін", "contrast"]] },
+    { s: "Бірінші әсер", d: "vibe", q: "Сені бірінші рет көрген адамдар қандай сөзбен сипаттайды?", h: "Мінезің емес, сырт келбетің. Құрбыңнан сұрап көр.",
+      o: [["«Суық», «салтанатты», «қасына бару қорқынышты»", "dramatic"],
+          ["«Жылы», «еркін», «табиғи», «своя девчонка»", "natural"],
+          ["«Сәнді», «ұқыпты», «леди», «аристократка»", "classic"],
+          ["«Нәзік», «әйелдік», «принцесса»", "romantic"],
+          ["«Ойнақы», «ширақ», «дерзкий», «бала сияқты»", "gamine"],
+          ["«Магнит», «тартымды», «роковая»", "sultry"]] },
+    { s: "Бірінші әсер", d: "vibe", q: "Режиссер сені тек сырт келбетіңе қарап кастингке шақырды. Қай рөлді береді?", h: "Бірінші көргендегі әсер маңызды.",
+      o: [["Суық патшайым не жұмбақ злодейка", "dramatic"],
+          ["Тауға шығатын саяхатшы, дала қызы", "natural"],
+          ["Бизнес-леди, «первая леди»", "classic"],
+          ["Романтикалық фильмдегі нәзік ару", "romantic"],
+          ["Ойнақы, бұзық басты кейіпкер", "gamine"],
+          ["«Роковая женщина»: бәрін өзіне қаратады", "sultry"]] },
+    { s: "Бірінші әсер", d: "essence", q: "Бір сөзбен айтсақ, сенің сыртқы келбетің — бұл...", h: "Айнаға қарап, бірінші сезімге сен.",
+      o: [["Сызық пен өткірлік", "sharp"],
+          ["Кеңдік пен еркіндік", "free"],
+          ["Үйлесім мен тепе-теңдік", "balance"],
+          ["Жұмсақтық пен дөңгелектік", "soft"],
+          ["Контраст пен ұшқын", "spark"]] },
+    { s: "Стиль", d: "fail", q: "Қай киімде өзіңді «бөтен» сезінесің?", h: "«Бұл мен емес» деп шешкен киімді еске түсір.",
+      o: [["Рюша, бантик, майда гүлдер: маған «костюм» сияқты, балалық көрінеді", "frills"],
+          ["Оверсайз, кең киім: ішінде «жоғалып» кетемін", "oversize"],
+          ["Қатаң, тік пиджак: біреудің киімін киген сияқтымын", "structured"],
+          ["Ұзын макси, басынан аяғына бір түс: мені «басып» тастайды", "long"],
+          ["Кез келген «тым»: тым оверсайз, тым өткір, тым көп декор", "extreme"]] },
+    { s: "Стиль", d: "vibe", q: "Саған ең көп комплимент әкелген образ қандай болды?", h: "Ең әдемі көрінген күніңді еске түсір.",
+      o: [["Ұзын, тік, бір түсті, анық пішін: минимализм", "dramatic"],
+          ["Джинсы, оверсайз свитер, зығыр, еркін қабат", "natural"],
+          ["Жақсы отырған классикалық пиджак, туфли, ұқыпты образ", "classic"],
+          ["Белді көрсететін жұмсақ көйлек, жібек, рюша", "romantic"],
+          ["Қысқа пиджак, мини, контраст, бір қызық деталь", "gamine"],
+          ["Денеге жабысқан көйлек, терең вырез", "sultry"]] },
+    { s: "Стиль", d: "hair", q: "Қай шаш үлгісі саған ең жарасады?", h: "Саған ұнайтыны емес, жарасатыны. Соңғы сұрақ!",
+      o: [["Тегіс, түзу: каре не ұзын «гладкий» шаш", "sleek"],
+          ["Еркін, сәл шашылған толқын, «пляждан келгендей»", "messy"],
+          ["Ұқыпты укладка, жұмсақ толқын не түйін", "polished"],
+          ["Үлкен, жұмсақ бұйра, көлемді шаш", "curls"],
+          ["Қысқа, ойнақы: пикси, қысқа каре, чёлка", "short"]] }
   ];
 
-  /* ---------- Scoring ---------- */
-  var MAX = {};
+  /* ---------- Scoring ----------
+     Ranking: every type's points on a question are read as "how likely is this answer
+     for this type" (a small floor keeps one odd answer from ruling a type out). The type
+     whose profile explains all answers best wins. This keeps mixed types (points spread
+     over several answers) and pure types (points on one answer) on equal footing.
+     Shown percentage: share of the type's maximum points. */
+  var FLOOR = 0.35;
+  function pts(t, qi, val) { var m = PROFILE[Q[qi].d][t]; return (m && m[val]) || 0; }
+  var LOGP = {}, MAX = {};
   ORDER.forEach(function (t) {
-    MAX[t] = Q.reduce(function (sum, q) {
-      return sum + Math.max.apply(null, q.o.map(function (o) { return o[1][t] || 0; }));
+    LOGP[t] = Q.map(function (q, qi) {
+      var sum = q.o.reduce(function (a, o) { return a + pts(t, qi, o[1]) + FLOOR; }, 0);
+      return q.o.map(function (o) { return Math.log((pts(t, qi, o[1]) + FLOOR) / sum); });
+    });
+    MAX[t] = Q.reduce(function (a, q, qi) {
+      return a + Math.max.apply(null, q.o.map(function (o) { return pts(t, qi, o[1]); }));
     }, 0);
   });
-
-  function score(answers) {
-    var raw = {};
-    ORDER.forEach(function (t) { raw[t] = 0; });
-    answers.forEach(function (a, i) {
-      if (a == null) return;
-      var w = Q[i].o[a][1];
-      for (var t in w) raw[t] += w[t];
-    });
-    return ORDER.map(function (t) {
-      return { t: t, pct: Math.round(100 * raw[t] / MAX[t]) };
-    }).sort(function (a, b) { return b.pct - a.pct; });
+  function score(ans) {
+    var res = ORDER.map(function (t, order) {
+      var lp = 0, raw = 0;
+      ans.forEach(function (a, qi) { if (a != null) { lp += LOGP[t][qi][a]; raw += pts(t, qi, Q[qi].o[a][1]); } });
+      return { t: t, lp: lp, pct: Math.round(100 * raw / MAX[t]), order: order };
+    }).sort(function (a, b) { return b.lp - a.lp || b.pct - a.pct || a.order - b.order; });
+    // keep the shown percentages in the same order as the ranking
+    for (var i = 1; i < res.length; i++) if (res[i].pct > res[i - 1].pct) res[i].pct = res[i - 1].pct;
+    return res;
   }
 
-  /* ---------- UI ---------- */
+  /* ======================================================================
+     PORTRAIT ("фоторобот"): a line drawing built from each type's traits.
+     p.face  = [cheek half-width, jaw half-width, chin y, roundness 0..1]
+     p.eyes  = [half-width, height, outer lift, lashes]
+     p.brow  = [arch, angle, thickness]
+     p.nose  = [length, width, "s"harp | "r"ound]
+     p.lips  = [half-width, upper, lower]
+     ====================================================================== */
+  var INK = "#2A1F1F", LIP = "#B4535F";
+  function f(n) { return Math.round(n * 10) / 10; }
+  function smooth(pts, t, closed) {
+    // Catmull-Rom through points; t = roundness (0 = angular, 1 = soft)
+    var d = "M" + f(pts[0][0]) + " " + f(pts[0][1]), n = pts.length, k = t / 6 * 1.2;
+    for (var i = 0; i < n - 1 + (closed ? 1 : 0); i++) {
+      var p0 = pts[(i - 1 + n) % n], p1 = pts[i % n], p2 = pts[(i + 1) % n], p3 = pts[(i + 2) % n];
+      if (!closed) { if (i === 0) p0 = p1; if (i + 2 >= n) p3 = p2; }
+      d += " C" + f(p1[0] + (p2[0] - p0[0]) * k) + " " + f(p1[1] + (p2[1] - p0[1]) * k) + " " +
+                  f(p2[0] - (p3[0] - p1[0]) * k) + " " + f(p2[1] - (p3[1] - p1[1]) * k) + " " + f(p2[0]) + " " + f(p2[1]);
+    }
+    return d + (closed ? "Z" : "");
+  }
+  function mirror(pts, cx) { return pts.slice().reverse().map(function (p) { return [2 * cx - p[0], p[1]]; }); }
+
+  function portrait(T) {
+    var p = T.p, c = T.color, cx = 120;
+    var cw = p.face[0], jw = p.face[1], chin = p.face[2], rnd = p.face[3];
+    var s = [];
+    // face outline points, left side from temple down to chin
+    var L = [[cx - cw * .93, 96], [cx - cw, 128], [cx - (cw + jw) / 2 - (1 - rnd) * 2, 156], [cx - jw, 178], [cx - jw * .45 - rnd * 6, chin - 6 + rnd * 2], [cx, chin]];
+    var face = [[cx, 64], [cx - cw * .72, 72]].concat(L, mirror(L, cx).slice(1), [[cx + cw * .72, 72]]);
+
+    // ---- hair behind
+    var hb = hairBack(p.hair, cx, cw, chin);
+    if (hb) s.push('<path d="' + hb + '" fill="' + INK + '"/>');
+
+    // ---- neck & shoulders / garment
+    var nw = p.sh === "broad" ? 17 : p.sh === "narrow" ? 12 : p.sh === "small" ? 12 : 14;
+    var sh = {
+      broad: [[cx - nw, 222], [cx - 70, 238], [cx - 104, 252], [cx - 118, 300]],
+      mid: [[cx - nw, 224], [cx - 60, 242], [cx - 94, 260], [cx - 106, 300]],
+      narrow: [[cx - nw, 226], [cx - 44, 240], [cx - 80, 258], [cx - 92, 300]],
+      round: [[cx - nw, 226], [cx - 50, 246], [cx - 86, 268], [cx - 100, 300]],
+      small: [[cx - nw, 228], [cx - 46, 246], [cx - 78, 266], [cx - 90, 300]]
+    }[p.sh];
+    var shPath = smooth(sh, p.sh === "round" || p.sh === "small" ? 1 : .5, false);
+    var shR = smooth(mirror(sh, cx), p.sh === "round" || p.sh === "small" ? 1 : .5, false);
+    s.push('<path d="M' + (cx - nw) + ' 180 L' + (cx - nw) + ' 226 L' + (cx + nw) + ' 226 L' + (cx + nw) + ' 180 Z" fill="#F6F1E8"/>');
+    var g = garment(p.neck, cx, nw);
+    var gPath = shPath + ' L' + f(sh[3][0]) + ' 302 L' + f(2 * cx - sh[3][0]) + ' 302 L' + f(2 * cx - sh[3][0]) + ' 300 ' + shR.replace(/^M/, "L") + ' Z';
+    var clip = "g" + Math.random().toString(36).slice(2, 8);
+    s.push('<clipPath id="' + clip + '"><path d="' + gPath + '"/></clipPath>');
+    s.push('<path d="' + gPath + '" fill="' + c + '"/>');
+    s.push('<g clip-path="url(#' + clip + ')">' + g + '</g>');
+    // neck lines
+    s.push('<path d="M' + (cx - nw) + ' 186 C' + (cx - nw + 1) + ' 200 ' + (cx - nw) + ' 212 ' + (cx - nw - 1) + ' 224 M' + (cx + nw) + ' 186 C' + (cx + nw - 1) + ' 200 ' + (cx + nw) + ' 212 ' + (cx + nw + 1) + ' 224" fill="none" stroke="' + INK + '" stroke-width="1.6" stroke-linecap="round"/>');
+
+    // ---- face
+    s.push('<path d="' + smooth(face, Math.max(rnd, .5), true) + '" fill="#FBF6EE" stroke="' + INK + '" stroke-width="1.8" stroke-linejoin="round"/>');
+    // ears hint
+    s.push('<path d="M' + f(cx - cw + 1) + ' 128 c-7 -2 -9 6 -6 13 c2 6 5 9 8 9 M' + f(cx + cw - 1) + ' 128 c7 -2 9 6 6 13 c-2 6 -5 9 -8 9" fill="none" stroke="' + INK + '" stroke-width="1.4" stroke-linecap="round"/>');
+    if (rnd < .5) { // cheekbone shadow for sharper faces
+      s.push('<path d="M' + f(cx - cw + 6) + ' 150 q10 8 22 10 M' + f(cx + cw - 6) + ' 150 q-10 8 -22 10" fill="none" stroke="' + INK + '" stroke-width="1" opacity=".45" stroke-linecap="round"/>');
+    }
+    // blush
+    s.push('<ellipse cx="' + (cx - 26) + '" cy="160" rx="13" ry="7" fill="#D98282" opacity=".28"/><ellipse cx="' + (cx + 26) + '" cy="160" rx="13" ry="7" fill="#D98282" opacity=".28"/>');
+
+    // ---- eyes
+    var ew = p.eyes[0] * .7, eh = p.eyes[1] * .85, lift = p.eyes[2] * .8, lash = p.eyes[3], ey = 140;
+    [-1, 1].forEach(function (side) {
+      var ex = cx + side * 21, inner = ex - side * ew, outer = ex + side * ew;
+      var top = "M" + f(inner) + " " + ey + " C" + f(inner + side * ew * .5) + " " + f(ey - eh * 1.25) + " " + f(outer - side * ew * .35) + " " + f(ey - eh * 1.15 - lift * .4) + " " + f(outer) + " " + f(ey - lift);
+      var bot = " C" + f(outer - side * ew * .4) + " " + f(ey + eh * .7 - lift * .3) + " " + f(inner + side * ew * .4) + " " + f(ey + eh * .75) + " " + f(inner) + " " + ey;
+      s.push('<path d="' + top + bot + '" fill="#fff" stroke="' + INK + '" stroke-width="1.5"/>');
+      var ir = Math.min(eh * .8, 6.4);
+      s.push('<circle cx="' + f(ex + side * 1) + '" cy="' + f(ey - eh * .18) + '" r="' + f(ir) + '" fill="' + INK + '"/>');
+      s.push('<circle cx="' + f(ex + side * 1 + 2) + '" cy="' + f(ey - eh * .18 - 2) + '" r="1.6" fill="#fff"/>');
+      // upper lid line, thicker = lashes/liner
+      s.push('<path d="' + top + '" fill="none" stroke="' + INK + '" stroke-width="' + (2.2 + lash * .5) + '" stroke-linecap="round"/>');
+      if (lift > 3) s.push('<path d="M' + f(outer) + ' ' + f(ey - lift) + ' l' + f(side * 6) + ' ' + f(-3) + '" stroke="' + INK + '" stroke-width="2" stroke-linecap="round"/>');
+      for (var j = 0; j < lash; j++) {
+        var lx = outer - side * (j * 4), ly = ey - lift - (j * 1.4);
+        s.push('<path d="M' + f(lx) + ' ' + f(ly) + ' l' + f(side * 4) + ' -4" stroke="' + INK + '" stroke-width="1.2" stroke-linecap="round"/>');
+      }
+      // brow
+      var arch = p.brow[0], ang = p.brow[1], bt = p.brow[2], by = ey - eh - 13;
+      var b0 = [ex - side * (ew * .85), by + 3], b2 = [ex + side * (ew + 6), by + 4 - ang * .2];
+      var bm = [ex + side * (ew * .3 + ang * .7), by - arch - ang * .6];
+      s.push('<path d="M' + f(b0[0]) + ' ' + f(b0[1]) + ' Q' + f(bm[0]) + ' ' + f(bm[1] - (ang > 3 ? 0 : 2)) + ' ' + f(b2[0]) + ' ' + f(b2[1]) + '" fill="none" stroke="' + INK + '" stroke-width="' + bt + '" stroke-linecap="round"/>');
+    });
+
+    // ---- nose
+    var nl = p.nose[0], nwid = p.nose[1], ny = 132 + nl;
+    if (p.nose[2] === "s") {
+      s.push('<path d="M' + (cx - 3) + ' 140 L' + (cx - 5) + ' ' + f(ny - 6) + ' L' + (cx - 1) + ' ' + f(ny) + '" fill="none" stroke="' + INK + '" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>');
+    } else {
+      s.push('<path d="M' + (cx - 3) + ' 142 C' + (cx - 5) + ' ' + f(ny - 12) + ' ' + (cx - 6) + ' ' + f(ny - 6) + ' ' + (cx - 3) + ' ' + f(ny - 3) + '" fill="none" stroke="' + INK + '" stroke-width="1.3" stroke-linecap="round" opacity=".7"/>');
+    }
+    s.push('<path d="M' + f(cx - nwid) + ' ' + f(ny - 2) + ' q' + f(nwid * .5) + ' 4 ' + f(nwid) + ' 2 q' + f(nwid * .5) + ' 2 ' + f(nwid) + ' -2" fill="none" stroke="' + INK + '" stroke-width="1.5" stroke-linecap="round"/>');
+
+    // ---- lips
+    var lw = p.lips[0], lu = p.lips[1], ll = p.lips[2], ly = Math.min(ny + 18, chin - 20);
+    var upper = "M" + f(cx - lw) + " " + ly + " C" + f(cx - lw * .6) + " " + f(ly - lu * .9) + " " + f(cx - 6) + " " + f(ly - lu - 1) + " " + cx + " " + f(ly - lu * .55) + " C" + f(cx + 6) + " " + f(ly - lu - 1) + " " + f(cx + lw * .6) + " " + f(ly - lu * .9) + " " + f(cx + lw) + " " + ly;
+    var lower = " C" + f(cx + lw * .55) + " " + f(ly + ll * 1.05) + " " + f(cx - lw * .55) + " " + f(ly + ll * 1.05) + " " + f(cx - lw) + " " + ly + "Z";
+    s.push('<path d="' + upper + lower + '" fill="' + LIP + '" stroke="' + INK + '" stroke-width="1.2" stroke-linejoin="round"/>');
+    s.push('<path d="M' + f(cx - lw) + ' ' + ly + ' Q' + cx + ' ' + f(ly + 2) + ' ' + f(cx + lw) + ' ' + ly + '" fill="none" stroke="' + INK + '" stroke-width="1.4" stroke-linecap="round"/>');
+
+    // ---- hair in front
+    var hf = hairFront(p.hair, cx, cw);
+    if (hf) s.push('<path d="' + hf + '" fill="' + INK + '"/>');
+    var hs = hairStrands(p.hair, cx, cw);
+    if (hs) s.push('<path d="' + hs + '" fill="none" stroke="#5a4a48" stroke-width="1.1" stroke-linecap="round" opacity=".9"/>');
+
+    return '<svg viewBox="22 34 196 245" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + T.name + ' типажының фотороботы">' +
+      '<rect width="240" height="300" fill="#F4EFE6"/>' + s.join("") + '</svg>';
+  }
+
+  function garment(kind, cx, nw) {
+    var ink = 'fill="none" stroke="' + INK + '" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"';
+    var skin = 'fill="#FBF6EE" stroke="' + INK + '" stroke-width="1.5" stroke-linejoin="round"';
+    switch (kind) {
+      case "v": return '<path d="M' + (cx - nw - 14) + ' 226 L' + cx + ' 278 L' + (cx + nw + 14) + ' 226 Z" ' + skin + '/>';
+      case "turtle": return '<path d="M' + (cx - nw - 2) + ' 198 C' + (cx - nw - 3) + ' 214 ' + (cx - nw - 4) + ' 222 ' + (cx - nw - 6) + ' 232 L' + (cx + nw + 6) + ' 232 C' + (cx + nw + 4) + ' 222 ' + (cx + nw + 3) + ' 214 ' + (cx + nw + 2) + ' 198 Z" fill="' + INK + '" opacity=".25"/><path d="M' + (cx - nw - 2) + ' 204 Q' + cx + ' 210 ' + (cx + nw + 2) + ' 204 M' + (cx - nw - 4) + ' 214 Q' + cx + ' 220 ' + (cx + nw + 4) + ' 214" ' + ink + ' opacity=".5"/>';
+      case "round": return '<path d="M' + (cx - nw - 12) + ' 226 Q' + cx + ' 262 ' + (cx + nw + 12) + ' 226 Z" ' + skin + '/><g fill="#fff" stroke="' + INK + '" stroke-width=".8">' + pearls(cx, nw) + '</g>';
+      case "square": return '<path d="M' + (cx - nw - 24) + ' 220 L' + (cx - nw - 22) + ' 258 L' + (cx + nw + 22) + ' 258 L' + (cx + nw + 24) + ' 220 Z" fill="#FBF6EE"/><path d="M' + (cx - nw - 24) + ' 220 L' + (cx - nw - 22) + ' 258 L' + (cx + nw + 22) + ' 258 L' + (cx + nw + 24) + ' 220" ' + ink + '/>';
+      case "sweet": { var sw = 'M' + (cx - 80) + ' 262 C' + (cx - 50) + ' 244 ' + (cx - 30) + ' 240 ' + (cx - 18) + ' 254 C' + (cx - 10) + ' 264 ' + (cx - 4) + ' 270 ' + cx + ' 276 C' + (cx + 4) + ' 270 ' + (cx + 10) + ' 264 ' + (cx + 18) + ' 254 C' + (cx + 30) + ' 240 ' + (cx + 50) + ' 244 ' + (cx + 80) + ' 262';
+        return '<path d="' + sw + ' L' + (cx + 80) + ' 200 L' + (cx - 80) + ' 200 Z" fill="#FBF6EE"/><path d="' + sw + '" ' + ink + '/>'; }
+      case "peter": return '<path d="M' + (cx - nw - 6) + ' 226 Q' + cx + ' 244 ' + (cx + nw + 6) + ' 226 Z" ' + skin + '/><path d="M' + (cx - nw - 8) + ' 224 C' + (cx - nw - 22) + ' 232 ' + (cx - 22) + ' 256 ' + (cx - 2) + ' 244 Q' + (cx - 8) + ' 236 ' + (cx - nw - 8) + ' 224 Z M' + (cx + nw + 8) + ' 224 C' + (cx + nw + 22) + ' 232 ' + (cx + 22) + ' 256 ' + (cx + 2) + ' 244 Q' + (cx + 8) + ' 236 ' + (cx + nw + 8) + ' 224 Z" fill="#fff" stroke="' + INK + '" stroke-width="1.4"/>';
+      case "collar": return '<path d="M' + (cx - nw - 4) + ' 226 L' + cx + ' 250 L' + (cx + nw + 4) + ' 226 Z" ' + skin + '/><path d="M' + (cx - nw - 6) + ' 222 L' + (cx - nw - 22) + ' 252 L' + (cx - 4) + ' 252 Z M' + (cx + nw + 6) + ' 222 L' + (cx + nw + 22) + ' 252 L' + (cx + 4) + ' 252 Z" fill="#fff" stroke="' + INK + '" stroke-width="1.4" stroke-linejoin="round"/>';
+      case "wrap": return '<path d="M' + (cx - nw - 10) + ' 226 L' + (cx + 8) + ' 276 L' + (cx + nw + 10) + ' 226 Z" ' + skin + '/><path d="M' + (cx + nw + 10) + ' 226 C' + (cx + 10) + ' 250 ' + (cx - 10) + ' 270 ' + (cx - 30) + ' 300" ' + ink + ' opacity=".6"/>';
+      case "open": return '<path d="M' + (cx - nw - 10) + ' 226 L' + (cx - 2) + ' 272 L' + (cx + nw + 10) + ' 226 Z" ' + skin + '/><path d="M' + (cx - nw - 10) + ' 224 L' + (cx - nw - 34) + ' 250 L' + (cx - 8) + ' 286 M' + (cx + nw + 10) + ' 224 L' + (cx + nw + 34) + ' 250 L' + (cx + 4) + ' 286" ' + ink + '/>';
+    }
+    return "";
+  }
+  function pearls(cx, nw) {
+    var out = "";
+    for (var i = 0; i <= 10; i++) {
+      var t = i / 10, x = (cx - nw - 8) + t * (2 * nw + 16), y = 228 + Math.sin(t * Math.PI) * 18;
+      out += '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="2.6"/>';
+    }
+    return out;
+  }
+
+  function hairBack(style, cx, cw, chin) {
+    var w = cw + 14;
+    switch (style) {
+      case "sleek": return "M" + (cx - w) + " 120 C" + (cx - w) + " 40 " + (cx + w) + " 40 " + (cx + w) + " 120 L" + (cx + w + 2) + " 262 L" + (cx + w - 22) + " 268 L" + (cx - w + 22) + " 268 L" + (cx - w - 2) + " 262 Z";
+      case "bob": return "M" + (cx - w - 4) + " 120 C" + (cx - w - 6) + " 38 " + (cx + w + 6) + " 38 " + (cx + w + 4) + " 120 L" + (cx + w + 6) + " " + (chin + 6) + " L" + (cx - w - 6) + " " + (chin + 6) + " Z";
+      case "waves": return smooth([[cx - w + 4, 70], [cx - w - 12, 120], [cx - w - 4, 160], [cx - w - 20, 200], [cx - w - 10, 240], [cx - w - 26, 280], [cx - w + 10, 290], [cx + w - 10, 290], [cx + w + 26, 280], [cx + w + 10, 240], [cx + w + 20, 200], [cx + w + 4, 160], [cx + w + 12, 120], [cx + w - 4, 70], [cx, 44]], .9, true);
+      case "soft": return smooth([[cx - w, 74], [cx - w - 8, 130], [cx - w - 4, 180], [cx - w - 14, 230], [cx - w + 8, 246], [cx + w - 8, 246], [cx + w + 14, 230], [cx + w + 4, 180], [cx + w + 8, 130], [cx + w, 74], [cx, 48]], .9, true);
+      case "curls": case "glam": {
+        var out = "", big = style === "curls" ? 1 : .8, bottom = style === "curls" ? 250 : 286;
+        var pts = [];
+        for (var a = 0; a <= 1.0001; a += 1 / 18) {
+          var ang = Math.PI * (1 + a);      // across the top arc
+          pts.push([cx + Math.cos(ang) * (w + 14 * big), 118 + Math.sin(ang) * (78 * big)]);
+        }
+        var shape = smooth([[cx - w - 20 * big, 120], [cx - w - 26 * big, 170], [cx - w - 18 * big, 220], [cx - w - 26 * big, bottom - 20], [cx - w, bottom], [cx + w, bottom], [cx + w + 26 * big, bottom - 20], [cx + w + 18 * big, 220], [cx + w + 26 * big, 170], [cx + w + 20 * big, 120], [cx + w * .6, 50], [cx, 36], [cx - w * .6, 50]], .9, true);
+        if (style === "curls") {
+          for (var i = 0; i < 16; i++) {
+            var t = i / 15, side = i % 2 ? 1 : -1, y = 132 + t * 116, x = cx + side * (w + 14 + Math.sin(i * 1.7) * 4), r = 11;
+            out += " M" + f(x + r) + " " + f(y) + " a" + r + " " + r + " 0 1 0 " + (-2 * r) + " 0 a" + r + " " + r + " 0 1 0 " + (2 * r) + " 0";
+          }
+        }
+        return shape + out;
+      }
+      case "curtain": return smooth([[cx - w, 74], [cx - w - 12, 140], [cx - w - 6, 200], [cx - w - 16, 262], [cx - w + 6, 280], [cx + w - 6, 280], [cx + w + 16, 262], [cx + w + 6, 200], [cx + w + 12, 140], [cx + w, 74], [cx, 40]], .9, true);
+      case "polished": return smooth([[cx - w, 80], [cx - w - 6, 140], [cx - w - 8, 200], [cx - w - 18, 232], [cx - w + 10, 238], [cx + w - 10, 238], [cx + w + 18, 232], [cx + w + 8, 200], [cx + w + 6, 140], [cx + w, 80], [cx, 44]], .85, true);
+      case "fringe": return smooth([[cx - w + 2, 80], [cx - w - 8, 140], [cx - w - 14, 196], [cx - w + 6, 206], [cx + w - 6, 206], [cx + w + 14, 196], [cx + w + 8, 140], [cx + w - 2, 80], [cx, 46]], .9, true);
+      case "pixie": return smooth([[cx - cw - 6, 128], [cx - cw - 10, 90], [cx - cw + 6, 56], [cx, 46], [cx + cw - 6, 56], [cx + cw + 10, 90], [cx + cw + 6, 128]], .8, true);
+    }
+    return "";
+  }
+  function hairFront(style, cx, cw) {
+    var w = cw + 4;
+    switch (style) {
+      case "sleek": // middle part, flat to the head
+        return "M" + (cx - w - 4) + " 132 C" + (cx - w - 6) + " 60 " + (cx - 20) + " 50 " + cx + " 58 C" + (cx + 20) + " 50 " + (cx + w + 6) + " 60 " + (cx + w + 4) + " 132 L" + (cx + w - 5) + " 132 C" + (cx + w - 7) + " 86 " + (cx + 16) + " 70 " + cx + " 66 C" + (cx - 16) + " 70 " + (cx - w + 7) + " 86 " + (cx - w + 5) + " 132 Z";
+      case "bob": // deep side part, sweep over forehead
+        return "M" + (cx - w - 6) + " 150 C" + (cx - w - 8) + " 60 " + (cx - 30) + " 50 " + (cx - 18) + " 52 C" + (cx + 30) + " 46 " + (cx + w + 8) + " 64 " + (cx + w + 6) + " 150 L" + (cx + w - 5) + " 150 C" + (cx + w - 6) + " 110 " + (cx + w - 14) + " 82 " + (cx + 10) + " 80 C" + (cx - 14) + " 78 " + (cx - 20) + " 74 " + (cx - 18) + " 64 C" + (cx - 26) + " 80 " + (cx - w + 6) + " 96 " + (cx - w + 4) + " 150 Z";
+      case "pixie":
+        return "M" + (cx - w - 4) + " 124 C" + (cx - w - 8) + " 70 " + (cx - 20) + " 46 " + (cx + 12) + " 50 C" + (cx + w + 6) + " 56 " + (cx + w + 6) + " 90 " + (cx + w + 2) + " 120 L" + (cx + w - 6) + " 112 C" + (cx + w - 8) + " 96 " + (cx + 20) + " 90 " + (cx + 6) + " 98 C" + (cx - 8) + " 104 " + (cx - 20) + " 100 " + (cx - 28) + " 96 C" + (cx - w + 4) + " 100 " + (cx - w + 2) + " 110 " + (cx - w + 3) + " 124 Z";
+      case "fringe": // blunt full fringe
+        return "M" + (cx - w - 4) + " 140 C" + (cx - w - 10) + " 34 " + (cx + w + 10) + " 34 " + (cx + w + 4) + " 140 L" + (cx + w - 6) + " 140 C" + (cx + w - 6) + " 120 " + (cx + w - 8) + " 112 " + (cx + w - 12) + " 110 L" + (cx - w + 12) + " 110 C" + (cx - w + 8) + " 112 " + (cx - w + 6) + " 120 " + (cx - w + 6) + " 140 Z";
+      case "curtain": // curtain bangs from a middle part
+        return "M" + (cx - w - 6) + " 150 C" + (cx - w - 8) + " 60 " + (cx - 20) + " 48 " + cx + " 56 C" + (cx + 20) + " 48 " + (cx + w + 8) + " 60 " + (cx + w + 6) + " 150 L" + (cx + w - 6) + " 150 C" + (cx + w - 6) + " 122 " + (cx + 24) + " 112 " + (cx + 4) + " 72 C" + (cx + 2) + " 70 " + (cx - 2) + " 70 " + (cx - 4) + " 72 C" + (cx - 24) + " 112 " + (cx - w + 6) + " 122 " + (cx - w + 6) + " 150 Z";
+      case "glam": // side part, big wave over one side
+        return "M" + (cx - w - 8) + " 160 C" + (cx - w - 10) + " 60 " + (cx - 10) + " 44 " + (cx + 16) + " 52 C" + (cx + w + 10) + " 60 " + (cx + w + 10) + " 100 " + (cx + w + 6) + " 150 L" + (cx + w - 5) + " 150 C" + (cx + w - 6) + " 110 " + (cx + 30) + " 80 " + (cx + 12) + " 66 C" + (cx - 20) + " 76 " + (cx - w + 10) + " 92 " + (cx - w + 2) + " 130 C" + (cx - w) + " 140 " + (cx - w + 2) + " 150 " + (cx - w + 4) + " 160 Z";
+      default: // waves, soft, curls, polished: soft middle/side part
+        var part = style === "polished" ? -14 : style === "soft" ? 10 : 0;
+        return "M" + (cx - w - 6) + " 140 C" + (cx - w - 8) + " 62 " + (cx + part - 22) + " 50 " + (cx + part) + " 58 C" + (cx + part + 22) + " 50 " + (cx + w + 8) + " 62 " + (cx + w + 6) + " 140 L" + (cx + w - 4) + " 140 C" + (cx + w - 6) + " 96 " + (cx + part + 18) + " 74 " + (cx + part) + " 68 C" + (cx + part - 18) + " 74 " + (cx - w + 6) + " 96 " + (cx - w + 4) + " 140 Z";
+    }
+  }
+  function hairStrands(style, cx, cw) {
+    var w = cw + 14;
+    if (style === "waves") return "M" + (cx - w - 4) + " 150 q-10 30 4 60 q10 26 -6 56 M" + (cx + w + 4) + " 150 q10 30 -4 60 q-10 26 6 56 M" + (cx - w + 4) + " 120 q-8 40 2 70";
+    if (style === "glam") return "M" + (cx - w - 8) + " 160 q-14 30 4 60 q16 26 -4 56 M" + (cx + w + 8) + " 150 q14 30 -4 60 q-16 26 4 56";
+    if (style === "soft") return "M" + (cx - w - 2) + " 160 q-8 30 4 60 M" + (cx + w + 2) + " 160 q8 30 -4 60";
+    if (style === "polished") return "M" + (cx - w - 4) + " 200 q-6 20 10 30 M" + (cx + w + 4) + " 200 q6 20 -10 30";
+    if (style === "curtain") return "M" + (cx - w - 6) + " 180 q-8 40 4 80 M" + (cx + w + 6) + " 180 q8 40 -4 80";
+    if (style === "sleek") return "M" + (cx - w + 6) + " 150 L" + (cx - w + 8) + " 262 M" + (cx + w - 6) + " 150 L" + (cx + w - 8) + " 262";
+    return "";
+  }
+
+  /* ======================================================================
+     UI
+     ====================================================================== */
   var $ = function (id) { return document.getElementById(id); };
   var answers = new Array(Q.length).fill(null);
   var idx = 0;
-  var LETTERS = ["А", "Ә", "Б", "В", "Г", "Ғ"];
+  var KEYS = ["А", "Б", "В", "Г", "Д", "Е"];
+  var DEFAULT_BG = "#4A1515", DEFAULT_ACCENT = "#6E1B22";
+  var pad = function (n) { return (n < 10 ? "0" : "") + n; };
 
+  function setTheme(bg, accent) {
+    document.documentElement.style.setProperty("--bg", bg);
+    document.documentElement.style.setProperty("--accent", accent);
+    var m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = bg;
+  }
   function show(id) {
     ["intro", "quiz", "result"].forEach(function (s) { $(s).hidden = (s !== id); });
+    if (id !== "result") setTheme(DEFAULT_BG, DEFAULT_ACCENT);
     window.scrollTo(0, 0);
   }
 
   function renderQuestion() {
     var q = Q[idx];
-    $("count").textContent = (idx + 1) + " / " + Q.length;
+    $("count").textContent = pad(idx + 1) + " / " + Q.length;
     $("barFill").style.width = (100 * idx / Q.length) + "%";
     $("qSection").textContent = q.s;
     $("qText").textContent = q.q;
-    $("qHint").textContent = q.h;
-    $("qHint").hidden = !q.h;
-    var box = $("qOptions");
-    box.innerHTML = "";
+    $("qHint").textContent = q.h; $("qHint").hidden = !q.h;
+    var box = $("qOptions"); box.innerHTML = "";
     q.o.forEach(function (o, i) {
       var b = document.createElement("button");
-      b.type = "button";
-      b.className = "opt";
+      b.type = "button"; b.className = "opt fade";
+      b.style.animationDelay = (i * 40) + "ms";
       b.setAttribute("aria-pressed", answers[idx] === i ? "true" : "false");
-      var d = document.createElement("span");
-      d.className = "dot"; d.textContent = LETTERS[i]; d.setAttribute("aria-hidden", "true");
-      var tx = document.createElement("span");
-      tx.textContent = o[0];
-      b.appendChild(d); b.appendChild(tx);
+      var k = document.createElement("span"); k.className = "k"; k.textContent = KEYS[i]; k.setAttribute("aria-hidden", "true");
+      var tx = document.createElement("span"); tx.textContent = o[0];
+      b.appendChild(k); b.appendChild(tx);
       b.addEventListener("click", function () { choose(i); });
       box.appendChild(b);
     });
-    var qb = $("qBox");
-    qb.classList.remove("fade"); void qb.offsetWidth; qb.classList.add("fade");
+    var qb = $("qBox"); qb.classList.remove("fade"); void qb.offsetWidth; qb.classList.add("fade");
   }
 
   var busy = false;
   function choose(i) {
     if (busy) return;
     answers[idx] = i;
-    Array.prototype.forEach.call($("qOptions").children, function (b, k) {
-      b.setAttribute("aria-pressed", k === i ? "true" : "false");
-    });
+    Array.prototype.forEach.call($("qOptions").children, function (b, k) { b.setAttribute("aria-pressed", k === i ? "true" : "false"); });
     busy = true;
     setTimeout(function () {
       busy = false;
       if (idx < Q.length - 1) { idx++; renderQuestion(); window.scrollTo(0, 0); }
-      else { renderResult(); }
-    }, 260);
+      else {
+        var res = score(answers);
+        try { localStorage.setItem("typazh-result", JSON.stringify(res.slice(0, 3))); } catch (e) {}
+        renderResult(res);
+      }
+    }, 240);
   }
 
-  function renderResult() {
-    var res = score(answers);
-    var top = TYPES[res[0].t];
-    $("rName").textContent = top.name;
-    $("rTag").textContent = top.tag;
-    $("rPct").textContent = "Сәйкестік: " + res[0].pct + "%";
-    $("rImpression").textContent = top.impression;
-    $("rStrength").textContent = top.strength;
-    var ul = $("rSuits"); ul.innerHTML = "";
-    top.suits.forEach(function (s) { var li = document.createElement("li"); li.textContent = s; ul.appendChild(li); });
-    $("rTip").innerHTML = "";
-    var b = document.createElement("b"); b.textContent = "Кеңес: ";
-    $("rTip").appendChild(b);
-    $("rTip").appendChild(document.createTextNode(top.tip));
+  function underlineSvg() {
+    return '<svg viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 7 C 50 1, 120 3, 198 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  }
+  function fill(id, text) { $(id).textContent = text; }
+  function list(id, items) {
+    var ul = $(id); ul.innerHTML = "";
+    items.forEach(function (s) { var li = document.createElement("li"); li.textContent = s; ul.appendChild(li); });
+  }
 
+  function renderResult(res) {
+    var top = TYPES[res[0].t], second = TYPES[res[1].t];
+    setTheme(top.color, top.color);
+    fill("rLatin", top.latin);
+    $("rLatin").style.fontSize = top.latin.length > 7 ? "clamp(34px, " + (78 / (top.latin.length * .72)).toFixed(1) + "vw, 76px)" : "";
+    $("rHand").innerHTML = ""; $("rHand").appendChild(document.createTextNode(top.name + " типажы")); $("rHand").insertAdjacentHTML("beforeend", underlineSvg());
+    fill("rRef", top.ref);
+    fill("rPct", res[0].pct + "%");
+    fill("rTag", top.tag);
+    fill("rAbout", top.about);
+    fill("rEnergy", top.energy);
+    fill("rAtmo", top.atmo);
+    var mood = $("rMood"); mood.innerHTML = "";
+    top.mood.forEach(function (m) { var s = document.createElement("span"); s.textContent = m; mood.appendChild(s); });
+    list("rSuits", top.suits);
+    fill("rBeauty", top.beauty);
+    $("rAvoid").innerHTML = "<b>Абай бол: </b>"; $("rAvoid").appendChild(document.createTextNode(top.avoid));
+    // photo or drawn portrait
+    var ph = $("rPhoto");
+    if (top.photo) { ph.innerHTML = ""; var img = document.createElement("img"); img.src = top.photo; img.alt = top.name; ph.appendChild(img); }
+    else ph.innerHTML = portrait(top);
+    fill("rCap", top.name);
+
+    var gap = res[0].pct - res[1].pct;
+    fill("rMix", gap <= 6
+      ? "Сенде " + second.name + " типажының белгілері де күшті. Көп адамда екі типаж аралас болады, " + second.name + " кеңестерін де қарап шық."
+      : "Көп адамда екі типаждың белгілері қатар болады. Екінші типаждың кеңестерін де қарап шық.");
     var near = $("rNear"); near.innerHTML = "";
     res.slice(0, 3).forEach(function (r) {
       var row = document.createElement("div"); row.className = "near-row";
       row.innerHTML = '<span class="nm"></span><span class="track"><i></i></span><span class="v"></span>';
       row.querySelector(".nm").textContent = TYPES[r.t].name;
       row.querySelector("i").style.width = r.pct + "%";
+      row.querySelector("i").style.background = TYPES[r.t].color;
       row.querySelector(".v").textContent = r.pct + "%";
       near.appendChild(row);
     });
-    $("copied").textContent = "";
-    $("shareText").hidden = true;
-    $("shareBtn").dataset.text = "Менің типажым — " + top.name + ": " + top.tag.toLowerCase() + ". Сіз де тексеріп көріңіз: " + location.href.split("#")[0];
+    $("copied").textContent = ""; $("shareText").hidden = true;
+    $("shareBtn").dataset.text = "Менің типажым — " + top.name + " (" + top.tag.toLowerCase() + "). Сен де тексеріп көр: " + location.href.split("#")[0];
     show("result");
+    setTheme(top.color, top.color);
   }
 
   function renderAll() {
-    var box = $("allTypes");
+    var box = $("allTypes"), names = $("names");
     ORDER.forEach(function (t) {
+      var T = TYPES[t];
       var d = document.createElement("details");
       var s = document.createElement("summary");
-      s.innerHTML = "<span></span><span></span>";
-      s.children[0].textContent = TYPES[t].name;
-      s.children[1].textContent = TYPES[t].tag;
-      var p = document.createElement("p");
-      p.textContent = TYPES[t].impression;
-      d.appendChild(s); d.appendChild(p);
+      s.innerHTML = "<i></i><b></b><span></span>";
+      s.querySelector("i").style.background = T.color;
+      s.querySelector("b").textContent = T.name;
+      s.querySelector("span").textContent = T.ref;
+      var p1 = document.createElement("p"); p1.textContent = T.about;
+      var p2 = document.createElement("p"); p2.textContent = "Энергиясы: " + T.energy;
+      d.appendChild(s); d.appendChild(p1); d.appendChild(p2);
       box.appendChild(d);
+      var n = document.createElement("span"); n.innerHTML = "<i></i>"; n.querySelector("i").style.background = T.color;
+      n.appendChild(document.createTextNode(T.name)); names.appendChild(n);
     });
   }
 
-  $("startBtn").addEventListener("click", function () {
-    idx = 0; answers.fill(null); renderQuestion(); show("quiz");
-  });
+  function restart() { idx = 0; answers.fill(null); renderQuestion(); show("quiz"); }
+  $("startBtn").addEventListener("click", restart);
+  $("againBtn").addEventListener("click", restart);
   $("backBtn").addEventListener("click", function () {
     if (idx === 0) { show("intro"); return; }
     idx--; renderQuestion();
   });
-  $("againBtn").addEventListener("click", function () {
-    idx = 0; answers.fill(null); renderQuestion(); show("quiz");
-  });
   $("shareBtn").addEventListener("click", function () {
     var text = this.dataset.text;
-    var done = function () { $("copied").textContent = "Мәтін көшірілді. Оны Telegram-ға не Instagram-ға қоя аласыз."; };
+    var done = function () { $("copied").textContent = "Мәтін көшірілді. Оны Telegram-ға не Instagram-ға қоя аласың."; };
     var fallback = function () {
       var ta = $("shareText"); ta.value = text; ta.hidden = false; ta.focus(); ta.select();
-      $("copied").textContent = "Мәтінді белгілеп, көшіріп алыңыз.";
+      $("copied").textContent = "Мәтінді белгілеп, көшіріп ал.";
     };
+    if (navigator.share) { navigator.share({ text: text }).catch(function () {}); return; }
     try {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(done, fallback);
-      } else { fallback(); }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback);
+      else fallback();
     } catch (e) { fallback(); }
   });
 
+  // last saved result
+  try {
+    var saved = JSON.parse(localStorage.getItem("typazh-result") || "null");
+    if (saved && saved[0] && TYPES[saved[0].t]) {
+      $("lastBox").hidden = false;
+      $("lastBtn").textContent = TYPES[saved[0].t].name;
+      $("lastBtn").addEventListener("click", function () {
+        var full = score(new Array(Q.length).fill(null)); // placeholder order for remaining rows
+        var rest = full.filter(function (r) { return !saved.some(function (s) { return s.t === r.t; }); });
+        renderResult(saved.concat(rest));
+      });
+    }
+  } catch (e) {}
+
   renderAll();
+
+  // test hook: ?preview=to shows that type's result
+  var pv = /[?&]preview=(\w+)/.exec(location.search);
+  if (pv && TYPES[pv[1]]) {
+    var fake = ORDER.map(function (t, o) { return { t: t, pct: t === pv[1] ? 82 : 60 - o, order: o }; }).sort(function (a, b) { return b.pct - a.pct; });
+    renderResult(fake);
+  }
+  window.__typazh = { score: score, Q: Q, ORDER: ORDER, PROFILE: PROFILE };
 })();
 </script>
-
 </body>
 </html>
