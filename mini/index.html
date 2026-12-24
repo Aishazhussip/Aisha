@@ -213,7 +213,7 @@ footer { margin-top: 56px; text-align: center; color: var(--faint); font-size: 1
         <li><span>Цветотипіңді анықтап, өз түстеріңді табу</span></li>
         <li><span>Типажыңа сай базалық гардероб құру</span></li>
       </ul>
-      <a class="btn gold" id="botBtn" href="#" target="_blank" rel="noopener">Толығырақ білу <span>→</span></a>
+      <a class="btn gold" id="botBtn" href="#" target="_blank" rel="noopener">Типажымның сипаттамасын ашу <span>→</span></a>
       <p class="small">Ботқа өтіп, марафон туралы толық ақпарат ал</p>
     </section>
 
@@ -419,6 +419,7 @@ footer { margin-top: 56px; text-align: center; color: var(--faint); font-size: 1
     $("rLatin").textContent = T.latin;
     $("rTag").textContent = T.tag;
     $("cName").textContent = T.name;
+    $("botBtn").href = BOT_URL + "?start=t_" + t;
     $("copied").textContent = ""; $("shareText").hidden = true;
     $("shareBtn").dataset.text = "Менің типажым — " + T.name + ". Сен де тегін тексеріп көр: " + location.href.split(/[?#]/)[0];
     show("result");
