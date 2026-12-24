@@ -3,19 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="18 сұраққа жауап беріп, өз типажыңды тап: энергиясы, атмосферасы және саған не жарасатыны.">
-<meta property="og:title" content="Сенің типажың қандай?">
-<meta property="og:description" content="18 сұрақ · 6 минут · 10 типаж. Өз табиғатыңды таны.">
+<meta name="description" content="8 сұраққа жауап беріп, өз типажыңды тегін біл.">
+<meta property="og:title" content="Сенің типажың қандай? Тегін тест">
+<meta property="og:description" content="8 сұрақ · 2 минут · 10 типаж. Тегін тест.">
 <meta name="theme-color" content="#571120">
-<title>Типаж анықтау тесті</title>
-<meta name="claude:search" content="A Kazakh-language quiz that finds a woman's appearance type out of ten author types built on the Kibbe system. The person answers 18 questions about height, bones, body, face and first impression, then sees her type with its energy, atmosphere and style advice. Deep burgundy page with cream serif type and thin gold details, like a fashion personality test.">
+<title>Тегін типаж тесті</title>
+<meta name="claude:search" content="A short free Kazakh-language quiz with 8 questions that tells a woman which of ten author appearance types she is, then invites her to a paid style marathon through a Telegram bot. Deep burgundy page with cream serif type and thin gold details.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Manrope:wght@400;600;700&display=swap">
 <style>
-/* Burgundy luxury style: one deep burgundy ground, cream type, an elegant serif
-   for titles, a clean sans for reading and thin gold details. The type's own
-   colour appears on the result as its emblem and accents. */
+/* Same burgundy style as the full test. */
 :root {
   --bg: #571120;
   --bg-deep: #3B0914;
@@ -58,11 +56,10 @@ button { font: inherit; color: inherit; }
 .divider span { font-size: 10.5px; letter-spacing: .28em; text-transform: uppercase; font-weight: 600; }
 .muted { color: var(--muted); }
 
-/* buttons */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 14px;
   min-height: 58px; padding: 0 32px; border-radius: 999px; border: 1px solid var(--cream); cursor: pointer;
-  background: var(--cream); color: var(--bg);
+  background: var(--cream); color: var(--bg); text-decoration: none;
   font-family: var(--sans); font-weight: 700; font-size: 12px; letter-spacing: .22em; text-transform: uppercase;
   transition: background .25s, color .25s, transform .2s;
 }
@@ -72,11 +69,13 @@ button { font: inherit; color: inherit; }
 .btn:active { transform: scale(.98); }
 .btn.ghost { background: transparent; color: var(--cream); border-color: var(--line); }
 .btn.ghost:hover { border-color: var(--cream); }
+.btn.gold { background: var(--gold); border-color: var(--gold); color: var(--bg-deep); }
+.btn.gold:hover { background: transparent; color: var(--gold); }
 
 /* intro */
 .hero { padding: 54px 0 8px; text-align: center; }
+.free { display: inline-block; margin-bottom: 18px; padding: 6px 16px; border: 1px solid var(--gold); border-radius: 999px; color: var(--gold); font-size: 11px; font-weight: 700; letter-spacing: .26em; text-transform: uppercase; }
 .hero h1 { margin-top: 20px; font-size: clamp(54px, 16vw, 92px); font-weight: 400; line-height: .95; }
-.hero h1 em { font-weight: 400; }
 .hero .sub { margin: 22px auto 0; max-width: 30em; color: var(--muted); }
 .hero .btn { margin-top: 34px; width: 100%; max-width: 360px; }
 .ornament { margin: 30px auto 0; width: 44px; height: 1px; background: var(--gold); position: relative; }
@@ -86,24 +85,10 @@ button { font: inherit; color: inherit; }
 .facts div + div { border-left: 1px solid var(--line); }
 .facts b { display: block; font-family: var(--serif); font-weight: 400; font-style: italic; font-size: 46px; line-height: 1; color: var(--gold); }
 .facts span { font-size: 10.5px; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
-.last { margin-top: 18px; font-size: 13.5px; color: var(--muted); }
-.last button { background: none; border: 0; padding: 0; cursor: pointer; color: var(--gold); border-bottom: 1px solid var(--gold); font-weight: 600; }
-
-.types { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
-.types div { padding: 16px 4px 14px; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 30px 1fr; align-items: baseline; }
-.types div:nth-child(odd) { border-right: 1px solid var(--line); }
-.types div:nth-child(even) { padding-left: 16px; }
-.types small { font-size: 11px; color: var(--faint); font-variant-numeric: tabular-nums; }
-.types b { font-family: var(--serif); font-style: italic; font-weight: 500; font-size: 24px; line-height: 1.05; display: block; }
-.types span { grid-column: 2; font-size: 11.5px; color: var(--muted); line-height: 1.4; margin-top: 4px; }
-
 .steps { margin: 0; padding: 0; list-style: none; counter-reset: s; }
 .steps li { counter-increment: s; display: grid; grid-template-columns: 50px 1fr; padding: 16px 0; border-bottom: 1px solid var(--line); }
 .steps li:first-child { border-top: 1px solid var(--line); }
 .steps li::before { content: "0" counter(s); font-family: var(--serif); font-style: italic; font-size: 28px; line-height: 1; color: var(--gold); }
-.panel { margin-top: 26px; padding: 22px 22px; border: 1px solid var(--line); border-radius: 18px; background: var(--card); }
-.panel p + p { margin-top: 10px; }
-.panel .t { font-family: var(--serif); font-style: italic; font-size: 22px; color: var(--gold); }
 
 /* quiz */
 .qtop { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding-top: 18px; }
@@ -141,51 +126,26 @@ button { font: inherit; color: inherit; }
 .r-name { margin-top: 44px; font-size: clamp(56px, 17vw, 96px); font-weight: 400; }
 .r-latin { margin-top: 8px; font-size: 11px; letter-spacing: .5em; text-transform: uppercase; color: var(--gold); padding-left: .5em; }
 .r-tag { margin-top: 18px; font-family: var(--serif); font-style: italic; font-size: 28px; line-height: 1.2; }
-.r-ref { margin-top: 26px; display: grid; grid-template-columns: 1fr auto; gap: 12px; text-align: left; font-size: 12px; letter-spacing: .06em; color: var(--muted); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 12px 0; }
-.r-ref b { color: var(--cream); font-size: 14px; }
-.sec { margin-top: 34px; }
-.sec h3 { font-family: var(--sans); font-size: 10.5px; font-weight: 700; letter-spacing: .28em; text-transform: uppercase; color: var(--gold); display: flex; align-items: center; gap: 14px; }
-.sec h3::after { content: ""; flex: 1; height: 1px; background: var(--line); }
-.sec p { margin-top: 12px; }
-.quote { font-family: var(--serif); font-style: italic; font-size: 27px; line-height: 1.28; }
-.mood { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
-.mood span { font-size: 12px; padding: 5px 14px; border: 1px solid var(--line); border-radius: 999px; color: var(--cream); }
-.mood span::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--type); box-shadow: 0 0 0 1px rgba(245,234,226,.4); margin-right: 8px; vertical-align: 1px; }
-.list { margin: 14px 0 0; padding: 0; list-style: none; counter-reset: l; }
-.list li { counter-increment: l; display: grid; grid-template-columns: 44px 1fr; padding: 14px 0; border-bottom: 1px solid var(--line); }
-.list li:first-child { border-top: 1px solid var(--line); }
-.list li::before { content: "0" counter(l); font-family: var(--serif); font-style: italic; font-size: 24px; line-height: 1.1; color: var(--gold); }
-.avoid { margin-top: 26px; padding: 20px 22px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); }
-.avoid b { display: block; font-family: var(--serif); font-style: italic; font-weight: 500; font-size: 22px; color: var(--gold); margin-bottom: 4px; }
-.note-c { margin-top: 18px; font-size: 13px; color: var(--muted); }
-.near { margin-top: 16px; display: grid; gap: 14px; }
-.near-row { display: grid; grid-template-columns: 9.5em 1fr 3em; align-items: center; gap: 14px; font-size: 13px; font-variant-numeric: tabular-nums; }
-.near-row .nm { font-family: var(--serif); font-style: italic; font-size: 23px; line-height: 1; }
-.near-row .track { height: 2px; background: var(--line); }
-.near-row .track i { display: block; height: 100%; background: var(--gold); }
-.near-row .v { text-align: right; color: var(--muted); }
-.actions { margin-top: 34px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+/* call to the marathon */
+.cta { margin-top: 48px; padding: 34px 26px 30px; border-radius: 26px; text-align: center; position: relative;
+  background: linear-gradient(180deg, rgba(214,178,124,.14), rgba(214,178,124,.04)); border: 1px solid rgba(214,178,124,.55); }
+.cta h2 { margin-top: 14px; font-size: clamp(34px, 9vw, 46px); font-weight: 400; line-height: 1.05; }
+.cta .lead { margin: 16px auto 0; max-width: 28em; color: var(--muted); }
+.cta ul { margin: 24px 0 0; padding: 0; list-style: none; text-align: left; }
+.cta li { display: grid; grid-template-columns: 26px 1fr; padding: 12px 0; border-top: 1px solid var(--line); }
+.cta li::before { content: "✦"; color: var(--gold); font-size: 13px; line-height: 1.9; }
+.cta .btn { margin-top: 26px; width: 100%; }
+.cta .small { margin-top: 14px; font-size: 12.5px; color: var(--muted); }
+.actions { margin-top: 26px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .copied { margin-top: 12px; color: var(--gold); font-size: 13px; min-height: 1.4em; text-align: center; }
 .share-text { margin-top: 8px; width: 100%; min-height: 90px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: rgba(0,0,0,.2); color: var(--cream); font: inherit; font-size: 14px; }
-.all details { border-bottom: 1px solid var(--line); padding-block: 15px; }
-.all details:first-of-type { border-top: 1px solid var(--line); }
-.all summary { cursor: pointer; list-style: none; display: grid; grid-template-columns: 12px auto 1fr; gap: 14px; align-items: baseline; }
-.all summary::-webkit-details-marker { display: none; }
-.all summary i { width: 9px; height: 9px; border-radius: 50%; align-self: center; box-shadow: 0 0 0 1px rgba(245,234,226,.45); }
-.all summary b { font-family: var(--serif); font-style: italic; font-weight: 500; font-size: 24px; line-height: 1; }
-.all summary span { color: var(--muted); font-size: 11.5px; text-align: right; }
-.all details p { margin-top: 10px; font-size: 14px; }
-.all details p + p { color: var(--muted); }
 footer { margin-top: 56px; text-align: center; color: var(--faint); font-size: 10.5px; letter-spacing: .22em; text-transform: uppercase; }
 
 .fade { animation: fade .6s cubic-bezier(.2,.7,.2,1) both; }
 @keyframes fade { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .fade { animation: none; } .bar i, .btn, .opt { transition: none; } }
-@media (max-width: 420px) {
-  .types b { font-size: 21px; }
-  .near-row { grid-template-columns: 8.6em 1fr 2.8em; }
-  .actions { grid-template-columns: 1fr; }
-}
+@media (max-width: 420px) { .actions { grid-template-columns: 1fr; } .cta { padding: 30px 20px 26px; } }
 </style>
 </head>
 <body>
@@ -195,33 +155,25 @@ footer { margin-top: 56px; text-align: center; color: var(--faint); font-size: 1
   <!-- INTRO -->
   <main id="intro" class="fade">
     <section class="hero">
-      <p class="label">Типаж анықтау тесті</p>
+      <p class="free">Тегін тест</p>
+      <p class="label">Типаж анықтау</p>
       <h1>Сенің <em>типажың</em> қандай?</h1>
       <div class="ornament" aria-hidden="true"></div>
-      <p class="sub">Өз типажыңды біліп, өз стиліңді тап. Тест бойыңа, дене бітіміңе, бетіңе, сен туралы бірінші әсерге, «черты лица»-ға қарап, сенің типажыңды анықтайды.</p>
+      <p class="sub">8 қысқа сұраққа жауап бер де, 10 авторлық типаждың қайсысы сенікі екенін біл.</p>
       <button class="btn" id="startBtn" type="button">Тестті бастау <span>→</span></button>
-      <p class="last" id="lastBox" hidden>Соңғы нәтижең: <button type="button" id="lastBtn"></button></p>
       <div class="facts">
-        <div><b id="qCount">18</b><span>сұрақ</span></div>
-        <div><b>6</b><span>минут</span></div>
+        <div><b id="qCount">8</b><span>сұрақ</span></div>
+        <div><b>2</b><span>минут</span></div>
         <div><b>10</b><span>типаж</span></div>
       </div>
     </section>
 
-    <div class="divider"><span>10 типаж</span></div>
-    <div class="types" id="names"></div>
-
     <div class="divider"><span>Тестке дайындал</span></div>
     <ol class="steps">
-      <li><span>Айнаның алдына тұр немесе толық бойың көрінетін фото ал: фильтрсіз, фотошопсыз, жеңіл макияжбен.</span></li>
+      <li><span>Айнаның алдына тұр немесе толық бойың көрінетін фотоңа қара.</span></li>
       <li><span>Сұрақтар салмақ туралы емес. Біз сүйекке, сызыққа және формаға қараймыз.</span></li>
-      <li><span>Ұзақ ойланба. Екі жауаптың арасында тұрсаң, бірінші ойыңа келгенін таңда немесе құрбыңнан сұра: ол сені сырттан жақсырақ көреді.</span></li>
+      <li><span>Ұзақ ойланба: бірінші ойыңа келген жауапты таңда.</span></li>
     </ol>
-    <div class="panel">
-      <p class="t">disclaimer !</p>
-      <p>Типаж — үкім емес, бағыт. Ол сені өзгертпейді, керісінше өз табиғатыңды ашуға көмектеседі.</p>
-      <p class="muted">Типаж пішін мен силуэт туралы. Киімнің түсін <b>цветотипіңе</b> қарап таңдайсың, оны марафонда бірге анықтаймыз.</p>
-    </div>
   </main>
 
   <!-- QUIZ -->
@@ -248,32 +200,29 @@ footer { margin-top: 56px; text-align: center; color: var(--faint); font-size: 1
       <h1 class="r-name" id="rName"></h1>
       <p class="r-latin" id="rLatin"></p>
       <p class="r-tag" id="rTag"></p>
-      <p class="r-ref"><span>сәйкестік</span><b id="rPct"></b></p>
     </section>
 
-    <div class="sec"><h3>Қысқаша</h3><p id="rAbout"></p></div>
-    <div class="sec"><h3>Энергиясы</h3><p class="quote" id="rEnergy"></p></div>
-    <div class="sec"><h3>Атмосферасы</h3><p id="rAtmo"></p><div class="mood" id="rMood"></div></div>
-
-    <div class="divider"><span>Саған не жарасады</span></div>
-    <ul class="list" id="rSuits"></ul>
-    <div class="sec"><h3>Макияж бен шаш</h3><p id="rBeauty"></p></div>
-    <div class="avoid" id="rAvoid"></div>
-    <p class="note-c">✦ Түс туралы: типаж силуэт пен фасонды айтады. Түсті цветотипіңнің палитрасынан таңда.</p>
-
-    <div class="divider"><span>Саған жақын типаждар</span></div>
-    <p id="rMix" class="muted"></p>
-    <div class="near" id="rNear"></div>
+    <section class="cta fade">
+      <p class="label">Келесі қадам</p>
+      <h2>Типажыңды білдің. Енді оны <em>өз стиліңе</em> айналдыр</h2>
+      <p class="lead">Марафонда <b id="cName"></b> типажын толық ашамыз:</p>
+      <ul>
+        <li><span>Саған қандай силуэт, фасон және маталар жарасады</span></li>
+        <li><span>Типажыңа сай макияж бен шаш үлгісі</span></li>
+        <li><span>Қандай киімнен абай болу керек</span></li>
+        <li><span>Цветотипіңді анықтап, өз түстеріңді табу</span></li>
+        <li><span>Типажыңа сай базалық гардероб құру</span></li>
+      </ul>
+      <a class="btn gold" id="botBtn" href="#" target="_blank" rel="noopener">Типажымның сипаттамасын ашу <span>→</span></a>
+      <p class="small">Ботқа өтіп, марафон туралы толық ақпарат ал</p>
+    </section>
 
     <div class="actions">
-      <button class="btn" id="shareBtn" type="button">Бөлісу</button>
+      <button class="btn ghost" id="shareBtn" type="button">Бөлісу</button>
       <button class="btn ghost" id="againBtn" type="button">Қайта өту</button>
     </div>
     <p class="copied" id="copied" aria-live="polite"></p>
     <textarea class="share-text" id="shareText" readonly hidden aria-label="Бөлісуге арналған мәтін"></textarea>
-
-    <div class="divider"><span>Барлық типаждар</span></div>
-    <div class="all" id="allTypes"></div>
   </main>
 
   <footer>© 2026 Айша Жүсіп. Барлық құқықтар қорғалған.<br>Типаждар жүйесі мен тест мәтіндерін автордың рұқсатынсыз көшіруге және таратуға болмайды.</footer>
@@ -283,116 +232,24 @@ footer { margin-top: 56px; text-align: center; color: var(--faint); font-size: 1
 (function () {
   "use strict";
 
-  /* ======================================================================
-     TYPES
-     ====================================================================== */
+  /* Link to the bot. Put the real link here. */
+  var BOT_URL = "https://t.me/aishamaraphonbot";
+
   var TYPES = {
-    to: { name: "Томирис", latin: "Tomiris", ref: "яркий натурал · натурал драматик", color: "#7A3A1E",
-      tag: "Еркіндік",
-      about: "Сенің бойың ұзын, иығың кең. Сенде «қатып тұрған» ештеңе жоқ: бәрі еркін, табиғи.",
-      energy: "Еркіндік пен күш. Сен бөлмеге кіргенде жеңіл, бірақ сенімді энергия кіреді: «өз жолымды өзім таңдаймын».",
-      atmo: "Дала желі, күн, ат үстіндегі ханшайым. Табиғат пен еркіндік.",
-      mood: ["зығыр", "жүн", "замша", "тері", "табиғи тас"],
-      suits: ["Ұзын, еркін силуэт: макси, кең шалбар, ұзын пальто", "Оверсайз және қабат-қабат киім (layering)", "Табиғи, текстуралы маталар: зығыр, жүн, замша, тері", "Ірі, табиғи әшекейлер: тас, ағаш, металл"],
-      beauty: "Макияж жеңіл әрі табиғи: бронзер, тушь, нюд ерін. Шаш еркін толқынмен, сәл шашылған.",
-      avoid: "Денеге тым жабысқан, белі қатты қысылған киім мен майда рюшалар сені «байлап» тастайды." },
-
-    ni: { name: "Нимфа", latin: "Nymph", ref: "мягкий натурал", color: "#56653F",
-      tag: "Табиғи нәзіктік",
-      about: "Денең жұмсақ әрі жинақы. Дене бітімің жұмсақ. Бойың орташа не кішкентай. Сенде «дайындалмай-ақ тартымды» дейтіндей табиғи сұлулық бар.",
-      energy: "Жылулық пен жайлылық. Сенің қасыңда адамдар өздерін еркін сезінеді.",
-      atmo: "Жаздағы бақ, күн шуағы, жабайы гүлдер, үйдегі жылы кеш.",
-      mood: ["кашемир", "трикотаж", "зығыр", "жібек", "замша"],
-      suits: ["Жұмсақ, еркін, бірақ белі сәл білінетін силуэт", "Жұмсақ маталар: трикотаж, кашемир, жібек, замша", "Запах көйлек, жұмсақ драпировка, V-вырез", "Жұмсақ, «бұлыңғыр» гүлді принт, табиғи әшекейлер"],
-      beauty: "Макияж нюд: сәл румяна, жылтыр ерін. Шаш жұмсақ толқынмен, сәл еркін.",
-      avoid: "Тым қатаң, тік пиджак пен өткір пішіндер сені ауыр етіп көрсетеді." },
-
-    lo: { name: "Лолита", latin: "Lolita", ref: "мягкий гамин · гамин романтик драматик", color: "#8E1630",
-      tag: "Тартымды, батыл",
-      about: "Бойың кішкентай не орташа, денең формалы, белің анық. Бетіңде жұмсақтық пен өткірлік қатар: толық ерін, «мысық» көз және өткір иек не скулы. Бұл сирек кездесетін магнитті контраст.",
-      energy: "Магнит пен ойын. Сен бір уақытта нәзік те, дерзкая да бола аласың. Сол үшін сенен көз алу қиын.",
-      atmo: "Түнгі қала, неон, қызыл ерін, 90-жылдардың киносы.",
-      mood: ["атлас", "тері", "кружево", "деним", "шелк"],
-      suits: ["Қысқа әрі денеге жабысқан силуэт, белді көрсет", "Кроп-топ, қысқа пиджак, мини юбка", "Контраст: жұмсақ мата + өткір деталь (атлас пен тері)", "Кішкентай не орташа, «дерзкий» әшекейлер"],
-      beauty: "Макияж: «мысық» стрелка немесе ерінге акцент. Шаш көлемді толқынмен, «шторка» чёлка.",
-      avoid: "Ұзын, кең, формасыз киім сенің кішкентай, формалы денеңді «жұтып» қояды." },
-
-    er: { name: "Ерке", latin: "Erke", ref: "яркий гамин · гамин драматик", color: "#A8174F",
-      tag: "Ойнақы, батыл",
-      about: "Бойың кішкентай не орташа, бірақ денең түзу, аяғың ұзын көрінеді. Бетіңде қарама-қайшылық бар: үлкен көз, өткір иек, анық скулы. Сенде «бала» мен «жұлдыз» қатар өмір сүреді.",
-      energy: "Ұшқын мен қозғалыс. Сенің энергияң жылдам, батыл. Сен бір орында отыратын адамға ұқсамайсың.",
-      atmo: "Париж көшесі, велосипед, қара-ақ фото, ашық қызыл ерін.",
-      mood: ["деним", "тері", "плотный мақта", "клетка", "контраст"],
-      suits: ["Қысқа, анық пішіндер: кроп пиджак, мини, капри", "Контраст түстер мен «блок» түстер", "Асимметрия, геометрия, қызық детальдар", "Пішінін ұстайтын маталар: деним, тері, плотный мақта"],
-      beauty: "Макияж графикалық: стрелка немесе яркий ерін. Шаш: пикси, қысқа каре, чёлка.",
-      avoid: "Басынан аяғына бір түсті ұзын, жұмсақ образ сені «сөндіріп» тастайды. Образды түспен не белдікпен бөл." },
-
-    ko: { name: "Коко", latin: "Coco", ref: "мягкий классик · классик романтик", color: "#5A4034",
-      tag: "«Аристократная» әрі нәзік",
-      about: "Сенде бәрі үйлесімді: бетің симметриялы, сүйектерің орташа, денең пропорционалды әрі сәл жұмсақ. Ештеңе артығымен көрінбейді, бірақ жалпы бейне өте әдемі әрі ұқыпты.",
-      energy: "Тыныштық пен талғам. Сен дауыс көтермей-ақ назар аудартасың: «леди» энергиясы.",
-      atmo: "Ескі Париж кафесі, інжу, ақ көйлек, таңғы кофе.",
-      mood: ["жібек", "кашемир", "твид", "інжу", "тон-в-тон"],
-      suits: ["Жақсы отыратын, белі сәл білінетін классика", "Жұмсақ пиджак, қалам юбка, футляр көйлек", "Орташа детальдар: інжу, кішкентай бант, жұмсақ жаға", "Бір-біріне жақын, сабырлы түстер (тон-в-тон)"],
-      beauty: "Макияж ұқыпты әрі жұмсақ, «ухоженный» көрініс. Шаш жұмсақ укладкамен.",
-      avoid: "Кез келген «тым»: тым оверсайз, тым өткір, тым көп декор үйлесімді бұзады." },
-
-    fe: { name: "Фея", latin: "Feya", ref: "романтик гамин", color: "#6A5A9C",
-      tag: "Нәзік, ойнақы",
-      about: "Сен кішкентай әрі нәзіксің: сүйектерің жіңішке, бетің кішкентай, ұқыпты. Бірақ сенде ойнақылық пен романтика бар.",
-      energy: "Энергияң жеңіл, жаздың көбелегіндей. Күлкің әлемді жаулайтындай.",
-      atmo: "Көктемгі орман, гүл шоқтары, пастель түстер, балет.",
-      mood: ["шифон", "кружево", "жұмсақ трикотаж", "бант", "майда гүл"],
-      suits: ["Кішкентай, ұқыпты, белі білінетін силуэт", "Жеңіл маталар: шифон, кружево, жұмсақ трикотаж", "Бір ойнақы деталь: питер-пэн жаға, бант, қызық түйме", "Кішкентай, нәзік әшекейлер мен майда принт"],
-      beauty: "Макияж: жарқын көз, румяна, жылтыр ерін. Шаш: қысқа толқын, чёлка, ойнақы түйін.",
-      avoid: "Ауыр, ұзын, ірі детальды киім сенің нәзіктігіңді жасырып тастайды." },
-
-    kl: { name: "Клеопатра", latin: "Cleopatra", ref: "мягкий драматик", color: "#0F5547",
-      tag: "«Роскошная женщина»",
-      about: "Сен ұзын, сымбатты, бірақ денең жұмсақ әрі формалы: белің жіңішке, кеуде мен жамбас толық. Бетіңде ірі, жарқын белгілер: үлкен көз, толық ерін, анық скулы.",
-      energy: "Билік пен құмарлық. Сен келгенде бөлме тынады. Сенде патшайымның салтанаты бар.",
-      atmo: "Шығыс сарайы, алтын, түнгі Каир, қымбат парфюм.",
-      mood: ["барқыт", "атлас", "ауыр жібек", "алтын", "драпировка"],
-      suits: ["Ұзын, белді көрсететін силуэт: макси, запах көйлек", "Ағып тұратын маталар: жібек, атлас, барқыт, джерси", "Драпировка, терең V-вырез", "Ірі, жарқыраған әшекейлер, ірі принт"],
-      beauty: "Макияж: смоки немесе ерінге қою акцент. Шаш ұзын, көлемді «голливуд» толқыны.",
-      avoid: "Майда детальдар мен формасыз оверсайз сені «кішірейтіп», формаңды жасырады." },
-
-    di: { name: "Диана", latin: "Diana", ref: "чистый драматик", color: "#1E1C1F",
-      tag: "Қатаң, өткір тік сызық",
-      about: "Сен ұзын, тік, өткірсің. Сүйектерің жіңішке әрі ұзын, иығың анық, денең түзу. Бетіңде өткір сызықтар бар: скулы, иек, мұрын. Сені бірден байқайды.",
-      energy: "Суық от. Сенде «модель» энергиясы бар: алыс, сенімді, ешкімге ұқсамайтын.",
-      atmo: "Түнгі подиум, қара-ақ фото, қала шамдары, минимализм.",
-      mood: ["плотный жүн", "тері", "атлас", "монохром", "геометрия"],
-      suits: ["Ұзын, тік, «вертикаль» силуэт", "Басынан аяғына бір түс (монохром)", "Анық иық, өткір пішін, геометрия", "Ірі, графикалық әшекейлер, тегіс маталар"],
-      beauty: "Макияж графикалық: өткір стрелка немесе қою ерін. Шаш тегіс, «гладкий».",
-      avoid: "Рюша, бантик, майда гүлдер саған «костюм» сияқты көрінеді, сені балалатып жібереді." },
-
-    be: { name: "Белла", latin: "Bella", ref: "классик драматик", color: "#1F3A6B",
-      tag: "Салмақты, өткір",
-      about: "Сенде үйлесімділік пен өткірлік қатар жүреді. Бойың орташа не ұзындау, иығың анық, бетің симметриялы, бірақ скулы мен иек өткір.",
-      energy: "Сенім мен бақылау. Сенде кездейсоқ ештеңе жоқ: әрбір образың ойластырылған, салмақты.",
-      atmo: "Қала, кеңсе, кешкі қонақүй, ақ көйлек пен қара пальто.",
-      mood: ["жүн", "жібек", "кашемир", "ақ көйлек", "қара пальто"],
-      suits: ["Дәл отыратын, анық пішінді киім", "Тік пиджак, түзу шалбар, футляр көйлек", "Таза сызықтар, V-вырез, бір анық акцент", "Сапалы, геометриялық әшекейлер"],
-      beauty: "Макияж ұқыпты, бірақ бір акцентпен: ерін не стрелка. Шаш тегіс каре не гладкий хвост.",
-      avoid: "Тым көп декор, рюша және тым еркін, шашыраңқы образ сенің айқындығыңды бұзады." },
-
-    af: { name: "Афродита", latin: "Aphrodite", ref: "чистый романтик · театральный романтик", color: "#A23E62",
-      tag: "Жұмсақ, нәзік",
-      about: "Сенде бәрі жұмсақ әрі дөңгелек: иығың жұмсақ, белің анық, формаларың толық. Бетің жұмсақ, көзің үлкен, ернің толық. Сен әйелдіктің өзісің.",
-      energy: "Махаббат пен нәзіктік. Сенің энергияң жылы әрі сиқырлы: адамдар сенің қасыңда болғысы келеді.",
-      atmo: "Раушан гүлдер, шам жарығы, кешкі бал, француз романтикасы.",
-      mood: ["жібек", "шифон", "кружево", "барқыт", "раушан"],
-      suits: ["Белді көрсететін, денеге жұмсақ жататын силуэт", "Жеңіл, ағып тұратын маталар: жібек, шифон, кружево", "Дөңгелек детальдар: рюша, бант, драпировка", "Нәзік, жарқыраған әшекейлер мен гүлді принт"],
-      beauty: "Макияж жұмсақ: румяна, «ылғалды» ерін. Шаш үлкен, жұмсақ бұйра.",
-      avoid: "Тік, қатаң пиджак, оверсайз және өткір геометрия сені ауыр әрі «бөтен» етеді." }
+    to: { name: "Томирис", latin: "Tomiris", color: "#7A3A1E", tag: "Еркіндік" },
+    ni: { name: "Нимфа", latin: "Nymph", color: "#56653F", tag: "Табиғи нәзіктік" },
+    lo: { name: "Лолита", latin: "Lolita", color: "#8E1630", tag: "Тартымды, батыл" },
+    er: { name: "Ерке", latin: "Erke", color: "#A8174F", tag: "Ойнақы, батыл" },
+    ko: { name: "Коко", latin: "Coco", color: "#5A4034", tag: "«Аристократная» әрі нәзік" },
+    fe: { name: "Фея", latin: "Feya", color: "#6A5A9C", tag: "Нәзік, ойнақы" },
+    kl: { name: "Клеопатра", latin: "Cleopatra", color: "#0F5547", tag: "«Роскошная женщина»" },
+    di: { name: "Диана", latin: "Diana", color: "#1E1C1F", tag: "Қатаң, өткір тік сызық" },
+    be: { name: "Белла", latin: "Bella", color: "#1F3A6B", tag: "Салмақты, өткір" },
+    af: { name: "Афродита", latin: "Aphrodite", color: "#A23E62", tag: "Жұмсақ, нәзік" }
   };
   var ORDER = ["to", "ni", "lo", "er", "ko", "fe", "kl", "di", "be", "af"];
 
-  /* ======================================================================
-     PROFILES: how many points each type gets for each answer.
-     Each question measures one trait (dim); each answer is a value of it.
-     ====================================================================== */
+  /* Points each type gets for each answer value. */
   var VIBE = {
     to: { natural: 3, dramatic: 1 }, ni: { natural: 3, romantic: 1, sultry: 1 },
     lo: { sultry: 3, gamine: 2, romantic: 1 }, er: { gamine: 3, dramatic: 1 },
@@ -401,10 +258,6 @@ footer { margin-top: 56px; text-align: center; color: var(--faint); font-size: 1
     be: { dramatic: 2, classic: 2 }, af: { romantic: 3, sultry: 1 }
   };
   var PROFILE = {
-    cm: {
-      to: { l: 3, m: 2 }, ni: { m: 2, s: 2, xs: 1 }, lo: { xs: 3, s: 2 }, er: { s: 2, xs: 2, m: 1 },
-      ko: { m: 3, s: 2 }, fe: { xs: 3, s: 2 }, kl: { l: 3, m: 2 }, di: { l: 3, m: 1 },
-      be: { m: 3, l: 2, s: 1 }, af: { xs: 3, s: 2 } },
     vert: {
       to: { long: 3, mid: 1 }, ni: { mid: 3, petite: 2 }, lo: { petite: 3, mid: 1 }, er: { legs: 3, petite: 2, mid: 1 },
       ko: { mid: 3, petite: 1 }, fe: { petite: 3 }, kl: { long: 3, mid: 1 }, di: { long: 3 },
@@ -417,205 +270,109 @@ footer { margin-top: 56px; text-align: center; color: var(--faint); font-size: 1
       to: { large: 3 }, ni: { large: 2, mid: 1 }, lo: { small: 3 }, er: { small: 2, long: 1 },
       ko: { mid: 3 }, fe: { small: 3 }, kl: { large: 2, long: 1 }, di: { long: 3 },
       be: { long: 2, mid: 2 }, af: { small: 3 } },
-    wrist: {
-      to: { wide: 3 }, ni: { wide: 2, mid: 1 }, lo: { soft: 2, thin: 1 }, er: { thin: 2, soft: 1 },
-      ko: { mid: 3 }, fe: { soft: 3 }, kl: { wide: 2, soft: 1 }, di: { thin: 3 },
-      be: { thin: 2, mid: 2 }, af: { soft: 3 } },
     body: {
       to: { straight: 3, soft: 1 }, ni: { soft: 3, hour: 1 }, lo: { small: 3, hour: 1 }, er: { straight: 3 },
       ko: { even: 3, small: 1 }, fe: { small: 2, even: 1 }, kl: { hour: 3 }, di: { straight: 3 },
       be: { straight: 2, even: 2 }, af: { hour: 3, small: 2 } },
-    weight: {
-      to: { even: 2, middle: 1 }, ni: { even: 3 }, lo: { curvy: 3 }, er: { middle: 2, little: 1 },
-      ko: { little: 2, even: 1 }, fe: { little: 2, curvy: 1 }, kl: { curvy: 3 }, di: { middle: 3 },
-      be: { middle: 2, little: 1 }, af: { curvy: 3 } },
-    faceBone: {
-      to: { broad: 3 }, ni: { broad: 2, round: 1 }, lo: { mixed: 3, round: 1 }, er: { mixed: 2, sharp: 2 },
-      ko: { even: 3, round: 1 }, fe: { round: 2, mixed: 2 }, kl: { sharp: 2, round: 1 }, di: { sharp: 3 },
-      be: { sharp: 2, even: 2 }, af: { round: 3 } },
-    features: {
-      to: { mid: 2, narrow: 1 }, ni: { mid: 2, large: 1 }, lo: { contrast: 2, large: 2 }, er: { contrast: 3 },
-      ko: { mid: 3 }, fe: { small: 3, large: 1 }, kl: { large: 3 }, di: { narrow: 3 },
-      be: { narrow: 2, mid: 2 }, af: { large: 3, small: 1 } },
-    essence: {
-      to: { free: 3, sharp: 1 }, ni: { free: 2, soft: 2 }, lo: { spark: 2, soft: 2 }, er: { spark: 3, sharp: 1 },
-      ko: { balance: 3, soft: 1 }, fe: { spark: 2, soft: 2 }, kl: { soft: 2, sharp: 2 }, di: { sharp: 3 },
-      be: { sharp: 2, balance: 2 }, af: { soft: 3 } },
+    face: {
+      to: { broad: 3 }, ni: { broad: 2, large: 1 }, lo: { contrast: 3, large: 1 }, er: { contrast: 2, sharp: 2 },
+      ko: { even: 3 }, fe: { small: 3 }, kl: { large: 3, sharp: 1 }, di: { sharp: 3 },
+      be: { sharp: 2, even: 2 }, af: { large: 2, small: 2 } },
     vibe: VIBE,
     fail: {
       to: { frills: 2, structured: 2 }, ni: { structured: 3 }, lo: { long: 2, oversize: 2 }, er: { long: 3, frills: 1 },
       ko: { extreme: 3, oversize: 1 }, fe: { long: 2, oversize: 2 }, kl: { oversize: 2, structured: 1 }, di: { frills: 3 },
-      be: { frills: 2, extreme: 1 }, af: { structured: 2, oversize: 2 } },
-    nose: {
-      to: { broad: 3, long: 1 }, ni: { broad: 2, soft: 1 }, lo: { sharp: 2, soft: 2 }, er: { sharp: 3 },
-      ko: { straight: 3 }, fe: { soft: 2, sharp: 1 }, kl: { long: 2, soft: 1 }, di: { long: 3 },
-      be: { long: 2, straight: 2 }, af: { soft: 3 } },
-    shape: {
-      to: { square: 2, long: 1 }, ni: { square: 2, round: 2 }, lo: { heart: 2, round: 2 }, er: { heart: 2, square: 2 },
-      ko: { oval: 3 }, fe: { heart: 2, round: 1 }, kl: { long: 2, oval: 1 }, di: { long: 3 },
-      be: { oval: 2, long: 2 }, af: { round: 3 } },
-    basic: {
-      to: { cozy: 2, model: 2 }, ni: { cozy: 3 }, lo: { plain: 2, neat: 1 }, er: { model: 2, cozy: 1 },
-      ko: { neat: 3 }, fe: { plain: 2, neat: 1 }, kl: { plain: 3 }, di: { model: 3 },
-      be: { neat: 2, model: 2 }, af: { plain: 3 } },
-    hair: {
-      to: { messy: 3 }, ni: { messy: 2, curls: 1 }, lo: { curls: 1, short: 2 }, er: { short: 3 },
-      ko: { polished: 3 }, fe: { short: 2, polished: 1, curls: 1 }, kl: { curls: 3, sleek: 1 }, di: { sleek: 3 },
-      be: { sleek: 2, polished: 2 }, af: { curls: 3 } }
+      be: { frills: 2, extreme: 1 }, af: { structured: 2, oversize: 2 } }
   };
 
-  /* ======================================================================
-     QUESTIONS — s: section, q: question, h: hint, d: trait, o: [text, value]
-     ====================================================================== */
+  /* QUESTIONS — s: section, q: question, h: hint, d: trait, o: [text, value] */
   var Q = [
-    { s: "Бой", d: "cm", q: "Бойың нақты қанша?", h: "Аяқ киімсіз.",
-      o: [["158 см-ден төмен", "xs"], ["158–163 см", "s"], ["164–168 см", "m"], ["168 см-ден жоғары", "l"]] },
-    { s: "Бой", d: "vert", q: "Адамдар сенің бойың туралы не дейді?", h: "Сантиметр емес, көзге қалай көрінетінің маңызды.",
-      o: [["«Ұзын», «сымбатты» дейді. Негізі бойымнан ұзын көрінемін", "long"],
-          ["Ешкім ерекше ештеңе айтпайды, орташа көрінемін", "mid"],
-          ["«Кішкентай», «нәзік», «кукла сияқты» дейді", "petite"],
-          ["Кішкентаймын, бірақ аяғым ұзын, «ширақ» көрінемін дейді", "legs"]] },
-    { s: "Сүйек", d: "shoulder", q: "Айнаның алдында тік тұрып, иығыңа қара. Қай жауап сені сипаттайды?", h: "Иығыңды көтерме, еркін тұр.",
-      o: [["Иығым қатты үлкен емес, бірақ өткір, сүйектері көрініп тұрады", "sharp"],
-          ["Иығым кең, спортшының иығы сияқты түзу", "broad"],
-          ["Түзу, орташа, симметриялы. Ештеңе ерекше көзге түспейді", "even"],
-          ["Жұмсақ, нәзік, сәл түсіңкі, ештеңе көзге түспейді", "round"],
-          ["Иығым кішкентай, нәзік", "small"]] },
-    { s: "Сүйек", d: "hand", q: "Қолың мен табаның бойыңа қарағанда қандай?", h: "Қолғап пен аяқ киім размерін еске түсір.",
-      o: [["Ұзын әрі жіңішке, саусақтарым ұзын", "long"],
-          ["Қолым үлкен, кеңдеу", "large"],
-          ["Орташа, бойыма сай", "mid"],
-          ["Кішкентай, нәзік", "small"]] },
-    { s: "Сүйек", d: "wrist", q: "Білегіңді бас бармақ пен ортаңғы саусақпен орап көр. Не болды?", h: "Қазір жасап көр, бір секунд қана.",
-      o: [["Саусақтарым оңай жабылады. Білегім жіңішке, сүйегі шығып тұр", "thin"],
-          ["Саусақтарым әрең жетеді не жетпейді. Білегім кең", "wide"],
-          ["Саусақтарым жабылады. Білегім кішкентай әрі жұмсақ, сүйегі білінбейді", "soft"],
-          ["Саусақтарым дәл тиіседі. Білегім орташа", "mid"]] },
-    { s: "Дене", d: "body", q: "Денеге жабысып тұратын киімде (мысалы, спорт костюмде) фигураң қандай?", h: "Бұл салмақ туралы емес, дененің сызығы туралы.",
-      o: [["Түзу: кеуде, бел, жамбас бір сызықта сияқты, белім аз білінеді", "straight"],
-          ["«Песочные часы»: белім жіңішке, кеуде мен жамбас толық", "hour"],
-          ["Жұмсақ, сәл кеңдеу, «тығыз» дене, белім сәл білінеді", "soft"],
-          ["Кішкентай, бірақ формалы: белім анық білінеді", "small"],
-          ["Пропорционал: бәрі бірқалыпты, сәл жұмсақ", "even"]] },
-    { s: "Дене", d: "weight", q: "Салмақ қосқанда, бірінші қайда жиналады?", h: "Тіпті 2–3 кило болса да.",
-      o: [["Кеуде мен жамбасқа, белім жіңішке болып қалады", "curvy"],
-          ["Бүкіл денеге біркелкі, сәл «кеңейемін»", "even"],
-          ["Іш пен бел тұсына, ал аяқ-қолым жіңішке қалады", "middle"],
-          ["Көп өзгермеймін, салмақ біркелкі әрі байқалмайды", "little"]] },
-    { s: "Бет", d: "faceBone", q: "Бетіңнің сүйектері (скулы, иек, жақ) қандай?", h: "Жарық бір жақтан түскен фотода жақсы көрінеді.",
-      o: [["Өткір, анық: скулы, иек, мұрын бірден көзге түседі", "sharp"],
-          ["Кең, ашық: жағым кең, иегім сәл төртбұрыш", "broad"],
-          ["Симметриялы, бәрі бірқалыпты", "even"],
-          ["Жұмсақ, дөңгелек: ұрттарым толық, сүйектер білінбейді", "round"],
-          ["Бетім кішкентай әрі жұмсақ, бірақ бір өткір жері бар (иек, мұрын не скулы)", "mixed"]] },
-    { s: "Бет", d: "features", q: "Көзің мен ернің қандай?", h: "Өлшеміне қара: бетте «көп» пе, «аз» ба?",
-      o: [["Көздерім үлкен, ернім толық. Бетімде олар бірден көзге түседі", "large"],
-          ["Орташа, нәзік, біркелкі", "small"],
-          ["Орташа, бір-біріне сай", "mid"],
-          ["Көзім «миндаль» формасындай, ернім жұқалау. Бетім өткір көрінеді", "narrow"],
-          ["Аралас: мысалы, үлкен көз + кішкентай өткір иек, не «мысық» көз + толық ерін", "contrast"]] },
-    { s: "Бет", d: "shape", q: "Бетіңнің пішіні қандай?", h: "Шашыңды артқа жинап, айнаға тура қара.",
-      o: [["Ұзын, арық", "long"],
-          ["Төртбұрышқа жақын: маңдайым, жағым кең, иегім анық", "square"],
-          ["Дөңгелек: ұртым толық, бетім жұмсақ", "round"],
-          ["«Жүрек» формасындай: маңдайым мен скулы кеңдеу, иегім кішкентай әрі үшкір", "heart"],
-          ["Классикалық «сопақ»: бәрі тепе-тең", "oval"]] },
-    { s: "Бет", d: "nose", q: "Мұрның қандай?", h: "Профильден (бүйірден) түскен фотоға қара.",
-      o: [["Ұзын, айқын, сәл «горбинка» болуы мүмкін", "long"],
-          ["Мұрным жалпақ", "broad"],
-          ["Түзу, пішіні нәзік", "straight"],
-          ["Кішкентай, жұмсақ, ұшы дөңгелек", "soft"],
-          ["Кішкентай, бірақ өткір не ұшы сәл көтеріңкі", "sharp"]] },
-    { s: "Бірінші әсер", d: "vibe", q: "Сені бірінші рет көрген адамдар қандай сөзбен сипаттайды?", h: "Мінезің емес, сырт келбетің. Құрбыңнан сұрап көр.",
-      o: [["«Суық», «салтанатты», «қасына бару қорқынышты»", "dramatic"],
-          ["«Жылы», «еркін», «своя девчонка»", "natural"],
-          ["«Сәнді», «ұқыпты», «леди», «аристократка»", "classic"],
-          ["«Нәзік», «тартымды», «принцесса»", "romantic"],
-          ["«Ойнақы», «игривая», «дерзкий», «кішкентай бала сияқты»", "gamine"],
-          ["«Магнит сияқты тартымды», «жұмбақ та еліктіргіш»", "sultry"]] },
-    { s: "Бірінші әсер", d: "vibe", q: "Режиссер сені тек сырт келбетіңе қарап кастингке шақырды. Қай рөлді береді?", h: "Бірінші көргендегі әсер маңызды.",
-      o: [["Суық патшайым не жұмбақ злодейка", "dramatic"],
-          ["Тауға шығатын саяхатшы, дала қызы", "natural"],
-          ["Бизнес-леди, «первая леди»", "classic"],
-          ["Романтикалық фильмдегі нәзік ару", "romantic"],
-          ["Ойнақы, бұзық басты кейіпкер", "gamine"],
-          ["«Роковая женщина»: бәрін өзіне қаратады", "sultry"]] },
-    { s: "Бірінші әсер", d: "essence", q: "Бір сөзбен айтсақ, сенің сыртқы келбетің — бұл...", h: "Айнаға қарап, бірінші сезімге сен.",
-      o: [["Четкий, өткір", "sharp"],
-          ["Еркін, ашық", "free"],
-          ["Үйлесімді", "balance"],
-          ["Жұмсақ, томпиған", "soft"],
-          ["«Контрастный», айқын", "spark"]] },
-    { s: "Стиль", d: "fail", q: "Қай киімде өзіңді біртүрлі сезінесің?", h: "«Бұл мен емес» деп шешкен киімді еске түсір.",
-      o: [["Рюша, бантик, майда гүлдер: «өтірік костюм» сияқты, «детский» көрінеді", "frills"],
-          ["Оверсайз, кең киім: ішіне «батып» кетемін", "oversize"],
-          ["Қатаң, тік пиджак: біреудің киімін киген сияқты болып қаламын", "structured"],
-          ["Ұзын макси, басынан аяғына бір түс: мені «басып» тастайды", "long"],
-          ["Кез келген «тым»: тым оверсайз, тым өткір, тым көп декор", "extreme"]] },
-    { s: "Стиль", d: "basic", q: "Қарапайым ақ футболка мен джинсыда қалай көрінесің?", h: "Әшекейсіз, макияжсыз деп елестет.",
-      o: [["Модель сияқты: қарапайым киім маған керемет жарасады", "model"],
-          ["Тым қарапайым, «бос» көрінемін: бірдеңе жетпейді", "plain"],
-          ["Жақсы, бірақ размер дәл, бәрі ұқыпты болуы керек", "neat"],
-          ["Жайлы, бұл менің күнделікті стилім", "cozy"]] },
-    { s: "Стиль", d: "vibe", q: "Саған ең көп комплимент әкелген образ қандай болды?", h: "Ең әдемі көрінген күніңді еске түсір.",
-      o: [["Ұзын, тік, бір түсті, анық пішін: минимализм", "dramatic"],
-          ["Джинсы, оверсайз свитер, еркін тұратын киім", "natural"],
-          ["Түзу тұратын классикалық пиджак, туфли, ұқыпты образ", "classic"],
-          ["Белді көрсететін жұмсақ көйлек, жібек, рюша", "romantic"],
-          ["Қысқа пиджак, мини юбка, контраст, бір қызық деталь", "gamine"],
+    { s: "Бой", d: "vert", q: "Құрбыларыңмен бірге суретке түскенде қалай көрінесің?", h: "Сантиметр емес, көзге қалай көрінетінің маңызды.",
+      o: [["Ең ұзыны, ең сымбаттысы мен", "long"],
+          ["Ортасындамын: тым ұзын да, тым кішкентай да емеспін", "mid"],
+          ["Ең кішкентайы, ең нәзігі мен", "petite"],
+          ["Кішкентаймын, бірақ аяғым ұзын, ширақ көрінемін", "legs"]] },
+    { s: "Сүйек", d: "shoulder", q: "Қарапайым (оверсайз емес) пиджак киіп көргенде иығың қалай тұрады?", h: "Өз размеріңді киген кезді еске түсір.",
+      o: [["Иығы тар болып, кең иығымды қысып тұрады", "broad"],
+          ["Дәл отырады, иығымның сүйектері анық, өткір көрінеді", "sharp"],
+          ["Стандарт размер еш қиындықсыз дәл отырады", "even"],
+          ["Иығы маған үлкен, салбырап тұрады", "small"],
+          ["Тым қатаң, менің жұмсақ, түсіңкі иығыма жатпайды", "round"]] },
+    { s: "Сүйек", d: "hand", q: "Сақина тағып көргенде не болады?", h: "Қолыңа қарап көр.",
+      o: [["Саусақтарым ұзын, жіңішке, ұзынша сақина жарасады", "long"],
+          ["Майда сақина қолымда жоғалып кетеді, ірісі керек", "large"],
+          ["Стандарт размер, кез келген сақина жарасады", "mid"],
+          ["Ең кішкентай размер де кейде үлкен болып қалады", "small"]] },
+    { s: "Дене", d: "body", q: "Белдік таққанда образың қалай өзгереді?", h: "Бұл салмақ туралы емес, дененің сызығы туралы.",
+      o: [["Бірден әдемірек болады. Белім жіңішкеріп, кеуде мен жамбасқа акцент қойылады", "hour"],
+          ["Белім онша білінбейді, белдіксіз түзу киім жақсырақ", "straight"],
+          ["Жұмсақ белдік жақсы, қатты қысса ыңғайсыз", "soft"],
+          ["Кішкентай денемді әдемі бөледі, формалы көрінемін", "small"],
+          ["Жақсы, бірақ ерекше өзгеріс жоқ, бәрі бірқалыпты", "even"]] },
+    { s: "Бет", d: "face", q: "Фотода бетіңде бірінші не көзге түседі?", h: "Жақсы жарықта түскен фотоңа қара.",
+      o: [["Өткір сызықтар: скулы, иек, мұрын", "sharp"],
+          ["Ашық бет, «широкая улыбка»", "broad"],
+          ["Тепе-теңдік: бәрі үйлесімді, ұқыпты", "even"],
+          ["Үлкен көзім мен үлкен ернім", "large"],
+          ["Контраст: үлкен көз + өткір иек, не «мысық» көз + толық ерін", "contrast"],
+          ["Кішкентай, нәзік бет, «кукла» сияқты", "small"]] },
+    { s: "Бірінші әсер", d: "vibe", q: "Сен бөлмеге кіргенде қандай атмосфера сыйлайсың?", h: "Мінезің емес, сырт келбетіңнің әсері.",
+      o: [["Бәрі ұялып, маған қарайды. «Суық» энергиям бар", "dramatic"],
+          ["Бәрі өздерін жеңіл сезінеді. «Своя» энергия, жылылық келеді", "natural"],
+          ["«Ұқыпты», «сәнді», «леди» деп бағалайды", "classic"],
+          ["«Нәзік», «әдемі» деп, маған қамқор болғысы келеді", "romantic"],
+          ["Көңіл көтеріледі: «ойнақы», «ширақ»", "gamine"],
+          ["Вниманиенің бәрі маған түседі. «Магнит» энергиям бар", "sultry"]] },
+    { s: "Стиль", d: "vibe", q: "Қай образда өзіңді ең әдемі сезінесің?", h: "Ең көп комплимент алған күніңді еске түсір.",
+      o: [["Ұзын, тік, бір түсті минимализм", "dramatic"],
+          ["Джинсы, кең свитер, еркін киім", "natural"],
+          ["Классикалық пиджак, туфли, ұқыпты образ", "classic"],
+          ["Белді көрсететін жұмсақ көйлек, жібек", "romantic"],
+          ["Қысқа пиджак, мини юбка, бір қызық деталь", "gamine"],
           ["Денеге жабысқан көйлек, терең вырез", "sultry"]] },
-    { s: "Стиль", d: "hair", q: "Қай шаш үлгісі саған көбірек жарасады?", h: "Саған ұнайтыны емес, жарасатыны. Соңғы сұрақ!",
-      o: [["Тегіс, түзу: каре не ұзын «гладкий» шаш", "sleek"],
-          ["Еркін, сәл шашылған толқын, «пляждан келгендей»", "messy"],
-          ["Ұқыпты укладка, жұмсақ толқын не түйін", "polished"],
-          ["Үлкен, жұмсақ бұйра, көлемді шаш", "curls"],
-          ["Қысқа, ойнақы: пикси, қысқа каре, чёлка", "short"]] }
+    { s: "Стиль", d: "fail", q: "Қандай киім саған мүлде жараспайды?", h: "«Бұл мен емес» деп шешкен киімді еске түсір. Соңғы сұрақ!",
+      o: [["Рюша, бантик, майда гүлдер: «детский» көрінемін", "frills"],
+          ["Оверсайз, кең киім: ішінде жоғалып кетемін", "oversize"],
+          ["Қатаң, тік пиджак: біреудің киімін кигендей боламын", "structured"],
+          ["Ұзын макси, басынан аяғына бір түс: мені «басып» тастайды", "long"],
+          ["Кез келген «тым»: тым кең, тым өткір, тым көп декор", "extreme"]] }
   ];
 
-  /* ---------- Scoring ----------
-     Ranking: every type's points on a question are read as "how likely is this answer
-     for this type" (a small floor keeps one odd answer from ruling a type out). The type
-     whose profile explains all answers best wins. This keeps mixed types (points spread
-     over several answers) and pure types (points on one answer) on equal footing.
-     Shown percentage: share of the type's maximum points. */
+  /* Scoring: the type whose profile explains all answers best wins. */
   var FLOOR = 0.35;
   function pts(t, qi, val) { var m = PROFILE[Q[qi].d][t]; return (m && m[val]) || 0; }
-  var LOGP = {}, MAX = {};
+  var LOGP = {};
   ORDER.forEach(function (t) {
     LOGP[t] = Q.map(function (q, qi) {
       var sum = q.o.reduce(function (a, o) { return a + pts(t, qi, o[1]) + FLOOR; }, 0);
       return q.o.map(function (o) { return Math.log((pts(t, qi, o[1]) + FLOOR) / sum); });
     });
-    MAX[t] = Q.reduce(function (a, q, qi) {
-      return a + Math.max.apply(null, q.o.map(function (o) { return pts(t, qi, o[1]); }));
-    }, 0);
   });
   function score(ans) {
-    var res = ORDER.map(function (t, order) {
-      var lp = 0, raw = 0;
-      ans.forEach(function (a, qi) { if (a != null) { lp += LOGP[t][qi][a]; raw += pts(t, qi, Q[qi].o[a][1]); } });
-      return { t: t, lp: lp, pct: Math.round(100 * raw / MAX[t]), order: order };
-    }).sort(function (a, b) { return b.lp - a.lp || b.pct - a.pct || a.order - b.order; });
-    // keep the shown percentages in the same order as the ranking
-    for (var i = 1; i < res.length; i++) if (res[i].pct > res[i - 1].pct) res[i].pct = res[i - 1].pct;
-    return res;
+    return ORDER.map(function (t, order) {
+      var lp = 0;
+      ans.forEach(function (a, qi) { if (a != null) lp += LOGP[t][qi][a]; });
+      return { t: t, lp: lp, order: order };
+    }).sort(function (a, b) { return b.lp - a.lp || a.order - b.order; });
   }
 
-  /* ======================================================================
-     UI
-     ====================================================================== */
+  /* UI */
   var $ = function (id) { return document.getElementById(id); };
   var answers = new Array(Q.length).fill(null);
   var idx = 0;
   var KEYS = ["a", "b", "c", "d", "e", "f"];
   var pad = function (n) { return (n < 10 ? "0" : "") + n; };
 
-  function setTheme(color) {
-    document.documentElement.style.setProperty("--type", color || "#D6B27C");
-  }
   function show(id) {
     ["intro", "quiz", "result"].forEach(function (s) { $(s).hidden = (s !== id); });
     window.scrollTo(0, 0);
+    save(id);
+  }
+
+  /* Remember where the person is, so a page reload does not send her back to the start. */
+  var KEY = "typazh-mini-state";
+  function save(screen) {
+    try { localStorage.setItem(KEY, JSON.stringify({ screen: screen, idx: idx, answers: answers })); } catch (e) {}
   }
 
   function renderQuestion() {
@@ -649,85 +406,32 @@ footer { margin-top: 56px; text-align: center; color: var(--faint); font-size: 1
     busy = true;
     setTimeout(function () {
       busy = false;
-      if (idx < Q.length - 1) { idx++; renderQuestion(); window.scrollTo(0, 0); }
-      else {
-        var res = score(answers);
-        try { localStorage.setItem("typazh-result", JSON.stringify(res.slice(0, 3))); } catch (e) {}
-        renderResult(res);
-      }
+      if (idx < Q.length - 1) { idx++; renderQuestion(); window.scrollTo(0, 0); save("quiz"); }
+      else renderResult(score(answers)[0].t);
     }, 240);
   }
 
-  function fill(id, text) { $(id).textContent = text; }
-  function list(id, items) {
-    var ul = $(id); ul.innerHTML = "";
-    items.forEach(function (s) { var li = document.createElement("li"); li.textContent = s; ul.appendChild(li); });
-  }
-
-  function renderResult(res) {
-    var top = TYPES[res[0].t], second = TYPES[res[1].t];
-    setTheme(top.color);
-    fill("rInitial", top.name.charAt(0));
-    fill("rName", top.name);
-    fill("rLatin", top.latin);
-    fill("rPct", res[0].pct + "%");
-    fill("rTag", top.tag);
-    fill("rAbout", top.about);
-    fill("rEnergy", "«" + top.energy + "»");
-    fill("rAtmo", top.atmo);
-    var mood = $("rMood"); mood.innerHTML = "";
-    top.mood.forEach(function (m) { var s = document.createElement("span"); s.textContent = m; mood.appendChild(s); });
-    list("rSuits", top.suits);
-    fill("rBeauty", top.beauty);
-    $("rAvoid").innerHTML = "<b>Абай бол</b>"; $("rAvoid").appendChild(document.createTextNode(top.avoid));
-
-    var gap = res[0].pct - res[1].pct;
-    fill("rMix", gap <= 6
-      ? "Сенде " + second.name + " типажының белгілері де күшті. Көп адамда екі типаж аралас болады, " + second.name + " кеңестерін де қарап шық."
-      : "Көп адамда екі типаждың белгілері қатар болады. Екінші типаждың кеңестерін де қарап шық.");
-    var near = $("rNear"); near.innerHTML = "";
-    res.slice(0, 3).forEach(function (r) {
-      var row = document.createElement("div"); row.className = "near-row";
-      row.innerHTML = '<span class="nm"></span><span class="track"><i></i></span><span class="v"></span>';
-      row.querySelector(".nm").textContent = TYPES[r.t].name;
-      row.querySelector("i").style.width = r.pct + "%";
-      row.querySelector(".v").textContent = r.pct + "%";
-      near.appendChild(row);
-    });
+  function renderResult(t) {
+    var T = TYPES[t];
+    document.documentElement.style.setProperty("--type", T.color);
+    $("rInitial").textContent = T.name.charAt(0);
+    $("rName").textContent = T.name;
+    $("rLatin").textContent = T.latin;
+    $("rTag").textContent = T.tag;
+    $("cName").textContent = T.name;
+    $("botBtn").href = BOT_URL + "?start=t_" + t;
     $("copied").textContent = ""; $("shareText").hidden = true;
-    $("shareBtn").dataset.text = "Менің типажым — " + top.name + " (" + top.tag.toLowerCase() + "). Сен де тексеріп көр: " + location.href.split("#")[0];
+    $("shareBtn").dataset.text = "Менің типажым — " + T.name + ". Сен де тегін тексеріп көр: " + location.href.split(/[?#]/)[0];
     show("result");
   }
 
-  function renderAll() {
-    var box = $("allTypes"), names = $("names");
-    ORDER.forEach(function (t) {
-      var T = TYPES[t];
-      var d = document.createElement("details");
-      var s = document.createElement("summary");
-      s.innerHTML = "<i></i><b></b><span></span>";
-      s.querySelector("i").style.background = T.color;
-      s.querySelector("b").textContent = T.name;
-      s.querySelector("span").textContent = T.tag;
-      var p1 = document.createElement("p"); p1.textContent = T.about;
-      var p2 = document.createElement("p"); p2.textContent = "Энергиясы: " + T.energy;
-      d.appendChild(s); d.appendChild(p1); d.appendChild(p2);
-      box.appendChild(d);
-      var row = document.createElement("div");
-      row.innerHTML = "<small></small><b></b><span></span>";
-      row.querySelector("small").textContent = pad(ORDER.indexOf(t) + 1);
-      row.querySelector("b").textContent = T.name;
-      row.querySelector("span").textContent = T.tag;
-      names.appendChild(row);
-    });
-  }
-
   function restart() { idx = 0; answers.fill(null); renderQuestion(); show("quiz"); }
+  $("botBtn").href = BOT_URL;
   $("startBtn").addEventListener("click", restart);
   $("againBtn").addEventListener("click", restart);
   $("backBtn").addEventListener("click", function () {
     if (idx === 0) { show("intro"); return; }
-    idx--; renderQuestion();
+    idx--; renderQuestion(); save("quiz");
   });
   $("shareBtn").addEventListener("click", function () {
     var text = this.dataset.text;
@@ -743,28 +447,20 @@ footer { margin-top: 56px; text-align: center; color: var(--faint); font-size: 1
     } catch (e) { fallback(); }
   });
 
-  // last saved result
-  try {
-    var saved = JSON.parse(localStorage.getItem("typazh-result") || "null");
-    if (saved && saved[0] && TYPES[saved[0].t]) {
-      $("lastBox").hidden = false;
-      $("lastBtn").textContent = TYPES[saved[0].t].name;
-      $("lastBtn").addEventListener("click", function () {
-        var full = score(new Array(Q.length).fill(null)); // placeholder order for remaining rows
-        var rest = full.filter(function (r) { return !saved.some(function (s) { return s.t === r.t; }); });
-        renderResult(saved.concat(rest));
-      });
-    }
-  } catch (e) {}
-
-  renderAll();
   $("qCount").textContent = Q.length;
 
   // test hook: ?preview=to shows that type's result
   var pv = /[?&]preview=(\w+)/.exec(location.search);
-  if (pv && TYPES[pv[1]]) {
-    var fake = ORDER.map(function (t, o) { return { t: t, pct: t === pv[1] ? 82 : 60 - o, order: o }; }).sort(function (a, b) { return b.pct - a.pct; });
-    renderResult(fake);
+  if (pv && TYPES[pv[1]]) renderResult(pv[1]);
+  else {
+    try {
+      var st = JSON.parse(localStorage.getItem(KEY) || "null");
+      if (st && Array.isArray(st.answers) && st.answers.length === Q.length) {
+        answers = st.answers; idx = Math.min(Math.max(st.idx | 0, 0), Q.length - 1);
+        if (st.screen === "quiz") { renderQuestion(); show("quiz"); }
+        else if (st.screen === "result" && answers.every(function (a) { return a != null; })) renderResult(score(answers)[0].t);
+      }
+    } catch (e) {}
   }
   window.__typazh = { score: score, Q: Q, ORDER: ORDER, PROFILE: PROFILE };
 })();
