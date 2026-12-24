@@ -366,6 +366,13 @@ footer { margin-top: 56px; text-align: center; color: var(--faint); font-size: 1
   function show(id) {
     ["intro", "quiz", "result"].forEach(function (s) { $(s).hidden = (s !== id); });
     window.scrollTo(0, 0);
+    save(id);
+  }
+
+  /* Remember where the person is, so a page reload does not send her back to the start. */
+  var KEY = "typazh-mini-state";
+  function save(screen) {
+    try { localStorage.setItem(KEY, JSON.stringify({ screen: screen, idx: idx, answers: answers })); } catch (e) {}
   }
 
   function renderQuestion() {
@@ -399,7 +406,7 @@ footer { margin-top: 56px; text-align: center; color: var(--faint); font-size: 1
     busy = true;
     setTimeout(function () {
       busy = false;
-      if (idx < Q.length - 1) { idx++; renderQuestion(); window.scrollTo(0, 0); }
+      if (idx < Q.length - 1) { idx++; renderQuestion(); window.scrollTo(0, 0); save("quiz"); }
       else renderResult(score(answers)[0].t);
     }, 240);
   }
@@ -423,7 +430,7 @@ footer { margin-top: 56px; text-align: center; color: var(--faint); font-size: 1
   $("againBtn").addEventListener("click", restart);
   $("backBtn").addEventListener("click", function () {
     if (idx === 0) { show("intro"); return; }
-    idx--; renderQuestion();
+    idx--; renderQuestion(); save("quiz");
   });
   $("shareBtn").addEventListener("click", function () {
     var text = this.dataset.text;
@@ -444,6 +451,16 @@ footer { margin-top: 56px; text-align: center; color: var(--faint); font-size: 1
   // test hook: ?preview=to shows that type's result
   var pv = /[?&]preview=(\w+)/.exec(location.search);
   if (pv && TYPES[pv[1]]) renderResult(pv[1]);
+  else {
+    try {
+      var st = JSON.parse(localStorage.getItem(KEY) || "null");
+      if (st && Array.isArray(st.answers) && st.answers.length === Q.length) {
+        answers = st.answers; idx = Math.min(Math.max(st.idx | 0, 0), Q.length - 1);
+        if (st.screen === "quiz") { renderQuestion(); show("quiz"); }
+        else if (st.screen === "result" && answers.every(function (a) { return a != null; })) renderResult(score(answers)[0].t);
+      }
+    } catch (e) {}
+  }
   window.__typazh = { score: score, Q: Q, ORDER: ORDER, PROFILE: PROFILE };
 })();
 </script>
