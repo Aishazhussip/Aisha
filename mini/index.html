@@ -146,7 +146,8 @@ body.res .wrap { padding-top: 0; }
 .over .btn b { font-weight: 700; text-wrap: balance; }
 .over .btn span { flex: none; width: 46px; height: 46px; display: grid; place-items: center; border-radius: 50%; background: #571120; color: #F6DCB0; font-size: 19px; }
 .over .btn:hover { background: #FFF8F1; color: #3B0914; }
-.actions { display: flex; justify-content: center; gap: 26px; margin-top: 4px; }
+.note { margin: 9px auto 0; max-width: 34em; text-align: center; font-size: 12px; line-height: 1.35; color: rgba(245,234,226,.82); text-wrap: balance; }
+.actions { display: flex; justify-content: center; gap: 26px; margin-top: 0; }
 .actions button { min-height: 44px; padding: 0 10px; border: 0; background: none; cursor: pointer; font-size: 14px; font-weight: 600; color: var(--muted); text-decoration: underline; text-underline-offset: 4px; }
 @media (max-height: 590px) { #result:not([hidden]) { padding-top: 10px; } .r-name { font-size: 40px; } .r-tag { font-size: 18px; } .cta { margin-top: 9px; padding-top: 9px; } .guide { margin-top: 10px; min-height: 220px; } }
 .copied { margin-top: 0; color: var(--gold); font-size: 13px; text-align: center; }
@@ -212,7 +213,7 @@ footer { margin-top: 56px; text-align: center; color: var(--faint); font-size: 1
 
     <section class="cta fade">
       <h2>Сенің стиліңнің <em>құпиясы</em> бар! <i>✨</i></h2>
-      <p>Саған қандай киім, түс және макияж жарасатыны осы гайдта жазылған.</p>
+      <p>Саған қандай киім, түс және макияж жарасатыны сенің гайдыңда жазылған.</p>
     </section>
 
     <section class="guide fade">
@@ -233,6 +234,8 @@ footer { margin-top: 56px; text-align: center; color: var(--faint); font-size: 1
         <a class="btn" id="botBtn" href="#" target="_blank" rel="noopener"><b>Маған не жарасатынын толығырақ білу</b><span aria-hidden="true">→</span></a>
       </div>
     </section>
+
+    <p class="note">* Бұл — тек мысал. Суреттегі киім мен түстер дәл саған жарасады дегенді білдірмейді.</p>
 
     <div class="actions">
       <button type="button" id="shareBtn">Бөлісу</button>
